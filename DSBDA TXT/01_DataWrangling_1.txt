@@ -1,0 +1,525 @@
+import pandas as pd
+import numpy as np
+
+
+
+# -------------------------------
+# Create Titanic Dataset Hardcoded
+# -------------------------------
+
+data = {
+    'PassengerId': [1,2,3,4,5,6,7,8,9,10],
+    'Survived': [0,1,1,1,0,0,0,1,1,0],
+    'Pclass': [3,1,3,1,3,3,1,3,3,2],
+    'Name': [
+        'Amit',
+        'Sneha',
+        'Raj',
+        'Suraj',
+        'Anjali',
+        'Kavya',
+        'Priya',
+        'Riya',
+        'Satyajeet',
+        'Meena'
+    ],
+    'Sex': [
+        'male',
+        'female',
+        'male',
+        'male',
+        'female',
+        'female',
+        'female',
+        'female',
+        'male',
+        'female'
+    ],
+    'Age': [22, 38, 26, 35, np.nan, 54, 2, 27, np.nan, 14],
+    'Fare': [7.25, 71.28, 7.92, 53.10, 8.05, 51.86, 21.07, 11.13, 30.00, 13.00]
+}
+
+
+
+# Convert dictionary into DataFrame
+df_create = pd.DataFrame(data)
+
+
+
+# Create CSV file
+df_create.to_csv("titanic.csv", index=False)
+
+print("CSV file 'titanic.csv' created successfully.\n")
+
+
+
+# -------------------------------
+# Original Code Starts Here
+# -------------------------------
+
+
+# Load dataset
+df = pd.read_csv("titanic.csv")
+
+
+
+# Display first 5 rows
+print(df.head())
+
+
+
+# Check missing values
+print(df.isnull().sum())
+
+
+
+# Statistical summary
+print(df.describe())
+
+
+
+# Dataset information
+print(df.info())
+
+
+
+# Shape of dataset
+print("Shape of Dataset:", df.shape)
+
+
+
+# Display data types
+print(df.dtypes)
+
+
+
+# Fill missing Age values and convert to integer
+df['Age'] = df['Age'].fillna(df['Age'].median())
+df['Age'] = df['Age'].astype(int)
+
+print(df['Age'].dtypes)
+
+
+
+# Normalize Fare column
+df['Fare'] = (df['Fare'] - df['Fare'].min()) / (df['Fare'].max() - df['Fare'].min())
+
+print(df['Fare'].head())
+
+
+
+# Convert categorical variable Sex into numeric
+df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+
+print(df['Sex'].head())
+
+
+
+
+
+
+
+
+
+
+
+---------------------------------------------------------------------------------------
+
+#############__Expiaination__######################
+
+
+DSBDA Practical 1 : Data Wrangling I
+
+Aim:
+To perform data preprocessing, handling missing values, data formatting, normalization, and converting categorical variables into numerical variables using Python.
+
+Dataset Used:
+Titanic Dataset
+
+Description:
+The dataset contains passenger details such as PassengerId, Survival status, Passenger class, Name, Sex, Age, and Fare.
+
+Source:
+https://www.kaggle.com/c/titanic/data
+
+------------------------------------------------------------
+LIBRARIES USED
+------------------------------------------------------------
+
+import pandas as pd
+import numpy as np
+
+Explanation:
+1. Pandas is used for data manipulation and analysis.
+2. NumPy is used for numerical operations and handling missing values using np.nan.
+
+------------------------------------------------------------
+CODE EXPLANATION
+------------------------------------------------------------
+
+data = {
+...
+}
+
+Explanation:
+A dictionary named data is created which stores the Titanic dataset in key-value format.
+Each key represents a column name and values are stored as lists.
+
+Example:
+'PassengerId': [1,2,3...]
+
+PassengerId is the column name and the list contains values of that column.
+
+np.nan is used in Age column to represent missing values.
+
+------------------------------------------------------------
+
+df_create = pd.DataFrame(data)
+
+Explanation:
+The dictionary is converted into a Pandas DataFrame.
+DataFrame is a two-dimensional tabular data structure containing rows and columns.
+
+------------------------------------------------------------
+
+df_create.to_csv("titanic.csv", index=False)
+
+Explanation:
+The DataFrame is saved into a CSV file named titanic.csv.
+
+index=False is used to avoid saving extra index column into the file.
+
+------------------------------------------------------------
+
+df = pd.read_csv("titanic.csv")
+
+Explanation:
+The CSV file is loaded into a DataFrame using read_csv() function.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+head() displays the first 5 rows of the dataset.
+It is used to quickly inspect the data.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+isnull() checks missing values in dataset.
+sum() counts total missing values column-wise.
+
+Example:
+Age    2
+
+It means there are 2 missing values in Age column.
+
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+describe() gives statistical summary of numerical columns.
+
+It shows:
+1. count
+2. mean
+3. standard deviation
+4. minimum value
+5. maximum value
+6. quartile values
+
+------------------------------------------------------------
+
+print(df.info())
+
+Explanation:
+info() displays:
+1. Number of rows and columns
+2. Data types
+3. Non-null values
+4. Memory usage
+
+------------------------------------------------------------
+
+print("Shape of Dataset:", df.shape)
+
+Explanation:
+shape returns dimensions of dataset in the format:
+(rows, columns)
+
+Example:
+(10,7)
+
+Means:
+10 rows and 7 columns
+
+------------------------------------------------------------
+
+print(df.dtypes)
+
+Explanation:
+dtypes displays datatype of each column.
+
+Possible datatypes:
+1. int64
+2. float64
+3. object
+
+------------------------------------------------------------
+
+df['Age'] = df['Age'].fillna(df['Age'].median())
+
+Explanation:
+fillna() replaces missing values.
+median() returns middle value of sorted data.
+
+Missing Age values are replaced using median.
+
+Median is preferred because it is less affected by outliers.
+
+------------------------------------------------------------
+
+df['Age'] = df['Age'].astype(int)
+
+Explanation:
+astype(int) converts Age column datatype from float to integer.
+
+------------------------------------------------------------
+
+print(df['Age'].dtypes)
+
+Explanation:
+Displays datatype of Age column after conversion.
+
+------------------------------------------------------------
+
+df['Fare'] = (df['Fare'] - df['Fare'].min()) / (df['Fare'].max() - df['Fare'].min())
+
+Explanation:
+This performs Min-Max Normalization.
+
+Formula:
+x' = (x - xmin) / (xmax - xmin)
+
+Normalization converts values into range between 0 and 1.
+
+Purpose:
+1. Brings all values to same scale
+2. Improves machine learning performance
+
+------------------------------------------------------------
+
+print(df['Fare'].head())
+
+Explanation:
+Displays first 5 normalized Fare values.
+
+------------------------------------------------------------
+
+df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+
+Explanation:
+map() converts categorical values into numerical values.
+
+male -> 0
+female -> 1
+
+Machine learning algorithms require numerical input, so categorical variables are converted.
+
+------------------------------------------------------------
+
+print(df['Sex'].head())
+
+Explanation:
+Displays converted numerical values of Sex column.
+
+------------------------------------------------------------
+VARIABLE TYPES
+------------------------------------------------------------
+
+PassengerId -> Integer
+Survived -> Integer
+Pclass -> Integer
+Name -> Object/String
+Sex -> Categorical
+Age -> Float/Integer
+Fare -> Float
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Data Wrangling?
+Answer:
+Data Wrangling is the process of cleaning and transforming raw data into useful format.
+
+------------------------------------------------------------
+
+Q2. What is DataFrame?
+Answer:
+DataFrame is a two-dimensional tabular data structure in Pandas.
+
+------------------------------------------------------------
+
+Q3. Why use Pandas?
+Answer:
+Pandas is used for data analysis and manipulation.
+
+------------------------------------------------------------
+
+Q4. Why use NumPy?
+Answer:
+NumPy is used for numerical operations and handling arrays.
+
+------------------------------------------------------------
+
+Q5. What is preprocessing?
+Answer:
+Preprocessing means cleaning and preparing data before analysis.
+
+------------------------------------------------------------
+
+Q6. What are missing values?
+Answer:
+Missing values are values that are absent or null in dataset.
+
+------------------------------------------------------------
+
+Q7. Why use fillna()?
+Answer:
+fillna() is used to replace missing values.
+
+------------------------------------------------------------
+
+Q8. Why median is used instead of mean?
+Answer:
+Median is less affected by outliers.
+
+------------------------------------------------------------
+
+Q9. What is normalization?
+Answer:
+Normalization is the process of scaling values into fixed range.
+
+------------------------------------------------------------
+
+Q10. Which normalization technique is used?
+Answer:
+Min-Max Normalization.
+
+------------------------------------------------------------
+
+Q11. Why normalization is required?
+Answer:
+Normalization brings all variables to same scale and improves machine learning performance.
+
+------------------------------------------------------------
+
+Q12. What is categorical variable?
+Answer:
+Categorical variable contains category-based values like male/female.
+
+------------------------------------------------------------
+
+Q13. Why convert categorical data into numerical?
+Answer:
+Machine learning algorithms work only on numerical data.
+
+------------------------------------------------------------
+
+Q14. What is map() function?
+Answer:
+map() replaces values according to specified mapping.
+
+------------------------------------------------------------
+
+Q15. Difference between Series and DataFrame?
+Answer:
+Series is one-dimensional.
+DataFrame is two-dimensional.
+
+------------------------------------------------------------
+
+Q16. What does shape() return?
+Answer:
+It returns number of rows and columns.
+
+------------------------------------------------------------
+
+Q17. What does info() function display?
+Answer:
+It displays dataset information like datatype, non-null values, and memory usage.
+
+------------------------------------------------------------
+
+Q18. What does describe() function display?
+Answer:
+It displays statistical summary of numerical columns.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Use mean instead of median
+
+Code:
+df['Age'] = df['Age'].fillna(df['Age'].mean())
+
+------------------------------------------------------------
+
+2. Remove missing values instead of replacing
+
+Code:
+df.dropna(inplace=True)
+
+------------------------------------------------------------
+
+3. Display last 5 rows
+
+Code:
+print(df.tail())
+
+------------------------------------------------------------
+
+4. Normalize Age column
+
+Code:
+df['Age'] = (df['Age'] - df['Age'].min()) / (df['Age'].max() - df['Age'].min())
+
+------------------------------------------------------------
+
+5. Convert categorical values using replace()
+
+Code:
+df['Sex'] = df['Sex'].replace({'male':0,'female':1})
+
+------------------------------------------------------------
+
+6. Display column names
+
+Code:
+print(df.columns)
+
+------------------------------------------------------------
+
+7. Check total null values in whole dataset
+
+Code:
+print(df.isnull().sum().sum())
+
+------------------------------------------------------------
+IMPORTANT POINTS TO SAY IN VIVA
+------------------------------------------------------------
+
+1. Pandas is used for data manipulation.
+2. NumPy is used for numerical operations.
+3. Missing values are handled using fillna().
+4. describe() gives statistical summary.
+5. info() gives dataset information.
+6. Normalization scales values between 0 and 1.
+7. Categorical variables are converted into numerical values using map().
+8. Data preprocessing improves data quality before analysis.

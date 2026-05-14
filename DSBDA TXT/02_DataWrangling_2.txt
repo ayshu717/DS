@@ -1,0 +1,826 @@
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Step 2: Create Dataset
+data = {
+    'Roll':[1,2,3,4,5,6,7,8,9,10,
+            11,12,13,14,15,16,17,18,19,20],
+
+    'Name':['Amit','Sneha','Raj','Pooja','Karan',
+            'Neha','Ravi','Tina','Arjun','Meena',
+            'Om','Riya','Mohit','Asha','Vikas',
+            'Priya','Rohit','Kavya','Suraj','Anjali'],
+
+    'Maths':[78,88,45,67,120,76,34,91,72,85,
+             65,55,98,74,69,82,25,77,90,73],
+
+    'Science':[80,92,50,70,98,85,40,95,68,89,
+               60,48,96,78,72,84,30,79,92,75],
+
+    'English':[75,85,40,65,90,np.nan,38,94,70,87,
+               58,50,94,80,66,86,28,81,88,70],
+
+    'Attendance':[90,95,60,80,96,88,55,97,np.nan,93,
+                  72,68,99,85,79,91,45,87,95,82],
+
+    'Result':['Pass','Pass','Fail','Pass','Pass',
+              'Pass','Fail','Pass','Pass','Pass',
+              'Pass','Fail','Pass','Pass','Pass',
+              'Pass','Fail','Pass','Pass','Pass']
+}
+# Convert dictionary to DataFrame
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+
+# Step 4: Display Dataset
+print("Dataset:\n")
+print(df)
+
+# Step 5: Check Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Step 6: Fill Missing Values using Mean
+df['English'] = df['English'].fillna(df['English'].mean())
+
+df['Attendance'] = df['Attendance'].fillna(df['Attendance'].mean())
+
+# Step 7: Check Missing Values Again
+print("\nMissing Values After Filling:\n")
+print(df.isnull().sum())
+
+# Step 8: Statistical Summary
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# Step 9: Detect Outliers using Boxplot
+plt.boxplot(df['Maths'])
+
+plt.title("Boxplot of Maths Marks")
+
+plt.ylabel("Marks")
+
+plt.show()
+
+# Step 10: Calculate Q1 and Q3
+Q1 = df['Maths'].quantile(0.25)
+
+Q3 = df['Maths'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+print("\nQ1 =", Q1)
+print("Q3 =", Q3)
+print("IQR =", IQR)
+
+# Step 11: Calculate Lower and Upper Limits
+lower_limit = Q1 - 1.5 * IQR
+
+upper_limit = Q3 + 1.5 * IQR
+
+print("\nLower Limit =", lower_limit)
+print("Upper Limit =", upper_limit)
+
+# Step 12: Remove Outliers
+df = df[(df['Maths'] >= lower_limit) &
+        (df['Maths'] <= upper_limit)]
+
+# Step 13: Dataset After Removing Outliers
+print("\nDataset After Removing Outliers:\n")
+print(df)
+
+# Step 14: Apply Log Transformation
+df['Attendance_Log'] = np.log(df['Attendance'])
+
+# Step 15: Display Transformed Dataset
+print("\nDataset After Log Transformation:\n")
+print(df.head())
+
+# Step 16: Check Skewness
+print("\nSkewness:\n")
+print(df.skew(numeric_only=True))
+
+# Step 17: Histogram of Attendance
+plt.hist(df['Attendance'], bins=10)
+
+plt.title("Attendance Distribution")
+
+plt.xlabel("Attendance")
+
+plt.ylabel("Frequency")
+
+plt.show()
+
+# Step 18: Histogram of Log Transformed Attendance
+plt.hist(df['Attendance_Log'], bins=10)
+
+plt.title("Log Transformed Attendance")
+
+plt.xlabel("Attendance Log")
+
+plt.ylabel("Frequency")
+
+plt.show()
+
+# Step 19: Final Shape
+print("\nFinal Shape:")
+print(df.shape)
+
+# Step 20: Final Dataset
+print("\nFinal Dataset:\n")
+print(df.head())
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------------------------
+
+###########################_____Explaination_____###########################
+
+
+DSBDA Practical 2 : Data Wrangling II
+
+Aim:
+To perform missing value handling, outlier detection, outlier removal, data transformation, skewness checking, and visualization using Python on Academic Performance Dataset.
+
+Dataset:
+Academic Performance Dataset
+
+Description:
+The dataset contains student details such as:
+1. Roll Number
+2. Name
+3. Maths Marks
+4. Science Marks
+5. English Marks
+6. Attendance
+7. Result
+
+Purpose:
+To clean data, detect outliers, apply transformations, and analyze student performance.
+
+------------------------------------------------------------
+LIBRARIES USED
+------------------------------------------------------------
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+Explanation:
+
+1. Pandas
+Used for:
+- DataFrames
+- Reading CSV files
+- Data manipulation
+
+2. NumPy
+Used for:
+- Numerical operations
+- Missing values
+- Log transformation
+
+3. Matplotlib
+Used for:
+- Data visualization
+- Boxplot
+- Histogram
+
+------------------------------------------------------------
+CODE EXPLANATION
+------------------------------------------------------------
+
+data = {
+...
+}
+
+Explanation:
+A dictionary named data is created.
+Each key represents column name and each list contains values of that column.
+
+------------------------------------------------------------
+
+np.nan
+
+Explanation:
+np.nan represents missing or null values.
+
+Used in:
+1. English column
+2. Attendance column
+
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame is a two-dimensional tabular data structure containing rows and columns.
+
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves DataFrame into CSV file named data.csv.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file and stores it into DataFrame.
+
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+isnull() checks missing values.
+sum() counts total missing values column-wise.
+
+Example:
+English       1
+Attendance    1
+
+Means:
+1 missing value in English
+1 missing value in Attendance
+
+------------------------------------------------------------
+
+df['English'] = df['English'].fillna(df['English'].mean())
+
+Explanation:
+fillna() replaces missing values.
+mean() calculates average value.
+
+Missing English marks are replaced with average English marks.
+
+------------------------------------------------------------
+
+df['Attendance'] = df['Attendance'].fillna(df['Attendance'].mean())
+
+Explanation:
+Missing Attendance value is replaced using average attendance.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+Checks missing values again after replacement.
+
+Now all missing values become zero.
+
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+describe() gives statistical summary of numerical columns.
+
+It displays:
+1. count
+2. mean
+3. standard deviation
+4. minimum value
+5. maximum value
+6. quartile values
+
+------------------------------------------------------------
+
+plt.boxplot(df['Maths'])
+
+Explanation:
+Creates boxplot for Maths marks.
+
+Purpose:
+To detect outliers and understand data distribution.
+
+------------------------------------------------------------
+
+plt.title("Boxplot of Maths Marks")
+
+Explanation:
+Adds title to graph.
+
+------------------------------------------------------------
+
+plt.ylabel("Marks")
+
+Explanation:
+Adds label to Y-axis.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays graph.
+
+------------------------------------------------------------
+BOXPLOT EXPLANATION
+------------------------------------------------------------
+
+Boxplot helps identify:
+1. Median
+2. Quartiles
+3. Spread of data
+4. Outliers
+
+If any point lies outside whiskers, it is considered outlier.
+
+In this dataset:
+120 is an outlier because it is much larger than normal marks.
+
+------------------------------------------------------------
+
+Q1 = df['Maths'].quantile(0.25)
+
+Explanation:
+Calculates first quartile (25th percentile).
+
+------------------------------------------------------------
+
+Q3 = df['Maths'].quantile(0.75)
+
+Explanation:
+Calculates third quartile (75th percentile).
+
+------------------------------------------------------------
+
+IQR = Q3 - Q1
+
+Explanation:
+Calculates Inter Quartile Range.
+
+Formula:
+IQR = Q3 - Q1
+
+IQR measures spread of middle 50% data.
+
+------------------------------------------------------------
+
+lower_limit = Q1 - 1.5 * IQR
+
+Explanation:
+Calculates lower boundary for outlier detection.
+
+------------------------------------------------------------
+
+upper_limit = Q3 + 1.5 * IQR
+
+Explanation:
+Calculates upper boundary for outlier detection.
+
+Values outside these limits are considered outliers.
+
+------------------------------------------------------------
+
+df = df[(df['Maths'] >= lower_limit) &
+        (df['Maths'] <= upper_limit)]
+
+Explanation:
+Removes outliers from Maths column.
+
+Only values inside lower and upper limits are kept.
+
+Outlier value 120 is removed.
+
+------------------------------------------------------------
+
+df['Attendance_Log'] = np.log(df['Attendance'])
+
+Explanation:
+Applies logarithmic transformation on Attendance column.
+
+Purpose:
+1. Reduce skewness
+2. Normalize data distribution
+3. Improve analysis
+
+Formula:
+y = log(x)
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows after transformation.
+
+------------------------------------------------------------
+
+print(df.skew(numeric_only=True))
+
+Explanation:
+Calculates skewness of numeric columns.
+
+Skewness measures asymmetry in data distribution.
+
+Types:
+1. Zero skewness -> Normal distribution
+2. Positive skewness -> Right skewed
+3. Negative skewness -> Left skewed
+
+------------------------------------------------------------
+
+plt.hist(df['Attendance'], bins=10)
+
+Explanation:
+Creates histogram for Attendance column.
+
+Histogram shows frequency distribution of data.
+
+------------------------------------------------------------
+
+plt.title("Attendance Distribution")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Attendance")
+
+Explanation:
+Adds label to X-axis.
+
+------------------------------------------------------------
+
+plt.ylabel("Frequency")
+
+Explanation:
+Adds label to Y-axis.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays histogram.
+
+------------------------------------------------------------
+HISTOGRAM EXPLANATION
+------------------------------------------------------------
+
+Histogram shows:
+1. Data distribution
+2. Frequency of values
+3. Shape of data
+4. Spread of values
+
+------------------------------------------------------------
+
+plt.hist(df['Attendance_Log'], bins=10)
+
+Explanation:
+Creates histogram after log transformation.
+
+------------------------------------------------------------
+
+plt.title("Log Transformed Attendance")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Attendance Log")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Frequency")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays transformed histogram.
+
+------------------------------------------------------------
+TRANSFORMATION GRAPH DIFFERENCE
+------------------------------------------------------------
+
+Before Transformation:
+- Distribution may be skewed.
+
+After Log Transformation:
+- Distribution becomes more balanced and closer to normal distribution.
+
+Benefits:
+1. Better analysis
+2. Reduced skewness
+3. Improved machine learning performance
+
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays final dataset dimensions.
+
+Format:
+(rows, columns)
+
+After removing outliers, number of rows decreases.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays final processed dataset.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Missing Values
+Values that are absent or null in dataset.
+
+------------------------------------------------------------
+
+2. Outlier
+An outlier is a value that lies far away from the normal range of data.
+
+Example:
+Marks = [45, 50, 48, 52, 49, 120]
+
+Here 120 is an outlier.
+
+------------------------------------------------------------
+
+3. Skewness
+Measure of asymmetry in data distribution.
+
+------------------------------------------------------------
+
+4. Histogram
+Graph showing frequency distribution of data.
+
+------------------------------------------------------------
+
+5. Boxplot
+Graph used to detect outliers and visualize spread of data.
+
+------------------------------------------------------------
+
+6. Transformation
+Process of changing data scale or distribution.
+
+------------------------------------------------------------
+
+7. IQR
+Inter Quartile Range.
+Difference between Q3 and Q1.
+
+Formula:
+IQR = Q3 - Q1
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Data Wrangling?
+Answer:
+Data Wrangling is the process of cleaning and transforming raw data into useful format.
+
+------------------------------------------------------------
+
+Q2. What are missing values?
+Answer:
+Missing values are values that are absent or null in dataset.
+
+------------------------------------------------------------
+
+Q3. What is outlier?
+Answer:
+Outlier is a value significantly different from other values in dataset.
+
+------------------------------------------------------------
+
+Q4. Why remove outliers?
+Answer:
+Outliers affect statistical analysis and machine learning accuracy.
+
+------------------------------------------------------------
+
+Q5. What is IQR?
+Answer:
+IQR stands for Inter Quartile Range.
+It is difference between Q3 and Q1.
+
+------------------------------------------------------------
+
+Q6. Why use boxplot?
+Answer:
+Boxplot is used to detect outliers and visualize data spread.
+
+------------------------------------------------------------
+
+Q7. What is skewness?
+Answer:
+Skewness measures asymmetry of data distribution.
+
+------------------------------------------------------------
+
+Q8. Why use log transformation?
+Answer:
+To reduce skewness and make distribution more normal.
+
+------------------------------------------------------------
+
+Q9. What is histogram?
+Answer:
+Histogram is a graph showing frequency distribution of data.
+
+------------------------------------------------------------
+
+Q10. Difference between histogram and boxplot?
+
+Answer:
+Histogram shows frequency distribution.
+Boxplot shows quartiles and outliers.
+
+------------------------------------------------------------
+
+Q11. What is mean?
+Answer:
+Mean is average value.
+
+------------------------------------------------------------
+
+Q12. Why use mean to fill missing values?
+Answer:
+Because mean represents average of data.
+
+------------------------------------------------------------
+
+Q13. What is DataFrame?
+Answer:
+DataFrame is a two-dimensional tabular data structure in Pandas.
+
+------------------------------------------------------------
+
+Q14. Why use matplotlib?
+Answer:
+Matplotlib is used for data visualization and plotting graphs.
+
+------------------------------------------------------------
+
+Q15. What are quartiles?
+Answer:
+Quartiles divide dataset into four equal parts.
+
+------------------------------------------------------------
+
+Q16. What is first quartile (Q1)?
+Answer:
+Q1 is 25th percentile.
+
+------------------------------------------------------------
+
+Q17. What is third quartile (Q3)?
+Answer:
+Q3 is 75th percentile.
+
+------------------------------------------------------------
+
+Q18. What does describe() function do?
+Answer:
+describe() gives statistical summary of numerical columns.
+
+------------------------------------------------------------
+
+Q19. What does skew() function do?
+Answer:
+skew() calculates skewness of dataset.
+
+------------------------------------------------------------
+
+Q20. What is purpose of transformation?
+Answer:
+To reduce skewness, normalize data, and improve analysis.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Use median instead of mean
+
+Code:
+df['English'] = df['English'].fillna(df['English'].median())
+
+------------------------------------------------------------
+
+2. Detect outliers for Science column
+
+Code:
+plt.boxplot(df['Science'])
+
+------------------------------------------------------------
+
+3. Apply transformation on Maths column
+
+Code:
+df['Maths_Log'] = np.log(df['Maths'])
+
+------------------------------------------------------------
+
+4. Create histogram for Maths marks
+
+Code:
+plt.hist(df['Maths'])
+
+------------------------------------------------------------
+
+5. Remove missing values instead of filling
+
+Code:
+df.dropna(inplace=True)
+
+------------------------------------------------------------
+
+6. Use square root transformation
+
+Code:
+df['Attendance_Sqrt'] = np.sqrt(df['Attendance'])
+
+------------------------------------------------------------
+
+7. Display only numeric columns
+
+Code:
+print(df.select_dtypes(include=np.number))
+
+------------------------------------------------------------
+
+8. Find total missing values in dataset
+
+Code:
+print(df.isnull().sum().sum())
+
+------------------------------------------------------------
+
+9. Display last 5 rows
+
+Code:
+print(df.tail())
+
+------------------------------------------------------------
+
+10. Find datatype of all columns
+
+Code:
+print(df.dtypes)
+
+------------------------------------------------------------
+IMPORTANT POINTS TO SAY IN VIVA
+------------------------------------------------------------
+
+1. Missing values are handled using fillna().
+2. Outliers are detected using boxplot and IQR method.
+3. Log transformation reduces skewness.
+4. Histogram shows frequency distribution.
+5. Boxplot helps identify outliers.
+6. IQR method is robust for outlier detection.
+7. Transformation improves data distribution.
+8. Pandas is used for data manipulation.
+9. NumPy is used for numerical operations.
+10. Matplotlib is used for data visualization.

@@ -1,0 +1,986 @@
+# Step 1: Import Libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Step 2: Create Same Titanic Dataset
+data = {
+
+    'PassengerId':[1,2,3,4,5,
+                   6,7,8,9,10,
+                   11,12,13,14,15,
+                   16,17,18,19,20,
+                   21,22,23,24,25],
+
+    'Survived':[0,1,1,1,0,
+                0,0,1,1,1,
+                1,1,0,0,1,
+                0,1,0,1,0,
+                1,0,1,0,1],
+
+    'Pclass':[3,1,3,1,3,
+              3,1,3,3,2,
+              3,1,3,2,3,
+              2,1,3,2,3,
+              1,3,2,3,1],
+
+    'Sex':['male','female','female','female','male',
+           'male','male','male','female','female',
+           'female','female','male','male','female',
+           'male','female','male','female','male',
+           'male','male','female','male','female'],
+
+    'Age':[22,38,26,35,35,
+           30,54,2,27,14,
+           4,58,20,39,14,
+           31,25,20,29,16,
+           34,18,28,8,45],
+
+    'Fare':[7.25,71.28,7.92,53.10,8.05,
+            8.45,51.86,21.07,11.13,30.07,
+            16.70,26.55,8.05,31.27,7.85,
+            10.50,13.00,7.22,26.00,46.90,
+            13.00,8.05,35.50,21.07,90.00],
+}
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+
+# Step 4: Display Dataset
+print("Titanic Dataset:\n")
+print(df)
+
+# Step 5: Display First 5 Rows
+print("\nFirst 5 Rows:\n")
+print(df.head())
+
+# Step 6: Check Shape
+print("\nShape:")
+print(df.shape)
+
+# Step 7: Check Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Step 8: Statistical Summary
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# Step 9: Boxplot of Age with Gender and Survival
+sns.boxplot(
+    x='Sex',
+    y='Age',
+    hue='Survived',
+    data=df
+)
+
+# Step 10: Graph Labels
+plt.title("Age Distribution by Gender and Survival")
+
+plt.xlabel("Gender")
+
+plt.ylabel("Age")
+
+plt.show()
+
+# Step 11: Count Plot
+sns.countplot(
+    x='Sex',
+    hue='Survived',
+    data=df
+)
+
+plt.title("Gender Wise Survival Count")
+
+plt.show()
+
+# Step 12: Average Age by Gender
+print("\nAverage Age by Gender:\n")
+
+print(df.groupby('Sex')['Age'].mean())
+
+# Step 13: Average Age by Survival
+print("\nAverage Age by Survival:\n")
+
+print(df.groupby('Survived')['Age'].mean())
+
+# Step 14: Final Observations
+print("\nObservations:")
+print("1. Females survived more than males.")
+print("2. Children had higher survival chances.")
+print("3. Male passengers had wider age distribution.")
+print("4. Many elderly males did not survive.")
+print("5. Female passengers had better survival ratio.")
+
+
+
+
+
+---------------------------------------------------------------------
+
+
+####################_Explaination__###############################
+
+
+DSBDA Practical 9 : Data Visualization II
+
+Aim:
+To visualize distribution of Age with respect to Gender and Survival status using Box Plot on Titanic dataset and draw observations from it.
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Data Visualization means representing data graphically.
+
+Purpose:
+1. Understand patterns
+2. Compare groups
+3. Detect outliers
+4. Analyze relationships
+
+------------------------------------------------------------
+WHAT IS BOX PLOT?
+------------------------------------------------------------
+
+Box Plot is statistical graph used to visualize:
+1. Distribution of data
+2. Median
+3. Quartiles
+4. Outliers
+
+------------------------------------------------------------
+PARTS OF BOXPLOT
+------------------------------------------------------------
+
+1. Median
+Middle value of data.
+
+Represented by line inside box.
+
+------------------------------------------------------------
+
+2. Quartiles
+
+Q1:
+25% data below this value.
+
+Q2:
+Median
+
+Q3:
+75% data below this value.
+
+------------------------------------------------------------
+
+3. IQR (Inter Quartile Range)
+
+Formula:
+IQR = Q3 - Q1
+
+Measures spread of middle 50% data.
+
+------------------------------------------------------------
+
+4. Outliers
+
+Values very far from other values.
+
+In boxplot:
+Shown as individual points outside whiskers.
+
+------------------------------------------------------------
+TITANIC DATASET COLUMNS USED
+------------------------------------------------------------
+
+1. Sex
+male
+female
+
+------------------------------------------------------------
+
+2. Age
+Passenger age
+
+------------------------------------------------------------
+
+3. Survived
+0 -> Not survived
+1 -> Survived
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import seaborn as sns
+
+Explanation:
+Imports Seaborn library.
+
+Used for:
+1. Statistical visualization
+2. Box plots
+3. Count plots
+
+------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+Explanation:
+Imports Matplotlib library.
+
+Used for:
+1. Graph plotting
+2. Visualization
+
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. Data analysis
+
+------------------------------------------------------------
+STEP 2 : CREATE DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary dataset.
+
+Each key:
+Column name
+
+Each list:
+Column values
+
+------------------------------------------------------------
+
+'PassengerId':[1,2,3...]
+
+Explanation:
+Stores passenger IDs.
+
+Unique identifier column.
+
+------------------------------------------------------------
+
+'Survived':[0,1,1...]
+
+Explanation:
+Stores survival status.
+
+0 -> Not survived
+1 -> Survived
+
+------------------------------------------------------------
+
+'Pclass':[3,1,3...]
+
+Explanation:
+Stores passenger class.
+
+1 -> First class
+2 -> Second class
+3 -> Third class
+
+------------------------------------------------------------
+
+'Sex':['male','female'...]
+
+Explanation:
+Stores gender values.
+
+Categorical variable.
+
+------------------------------------------------------------
+
+'Age':[22,38,26...]
+
+Explanation:
+Stores passenger ages.
+
+Numerical variable.
+
+------------------------------------------------------------
+
+'Fare':[7.25,71.28...]
+
+Explanation:
+Stores ticket fare values.
+
+Numerical variable.
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends dictionary creation.
+
+------------------------------------------------------------
+STEP 3 : CONVERT INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame:
+Tabular structure with rows and columns.
+
+------------------------------------------------------------
+STEP 4 : SAVE CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves dataset into CSV file.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 5 : LOAD DATASET
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file into DataFrame.
+
+------------------------------------------------------------
+STEP 6 : DISPLAY DATASET
+------------------------------------------------------------
+
+print("Titanic Dataset:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+STEP 7 : DISPLAY FIRST 5 ROWS
+------------------------------------------------------------
+
+print("\nFirst 5 Rows:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows.
+
+Useful for understanding dataset structure.
+
+------------------------------------------------------------
+STEP 8 : CHECK SHAPE
+------------------------------------------------------------
+
+print("\nShape:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays dimensions of dataset.
+
+Format:
+(rows, columns)
+
+Example:
+(25,6)
+
+Means:
+25 rows and 6 columns.
+
+------------------------------------------------------------
+STEP 9 : CHECK MISSING VALUES
+------------------------------------------------------------
+
+print("\nMissing Values:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+
+isnull():
+Finds missing values.
+
+sum():
+Counts missing values.
+
+Purpose:
+Missing values affect analysis.
+
+------------------------------------------------------------
+STEP 10 : STATISTICAL SUMMARY
+------------------------------------------------------------
+
+print("\nStatistical Summary:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+Displays statistical summary.
+
+Includes:
+1. mean
+2. standard deviation
+3. minimum
+4. maximum
+5. quartiles
+
+------------------------------------------------------------
+STEP 11 : BOXPLOT
+------------------------------------------------------------
+
+sns.boxplot(
+    x='Sex',
+    y='Age',
+    hue='Survived',
+    data=df
+)
+
+Explanation:
+
+x='Sex'
+Displays gender on X-axis.
+
+------------------------------------------------------------
+
+y='Age'
+Displays age on Y-axis.
+
+------------------------------------------------------------
+
+hue='Survived'
+Separates survived and non-survived using different colors.
+
+------------------------------------------------------------
+
+data=df
+Uses Titanic DataFrame.
+
+------------------------------------------------------------
+PURPOSE OF BOXPLOT
+------------------------------------------------------------
+
+To compare:
+1. Age distribution
+2. Gender
+3. Survival status
+
+all together.
+
+------------------------------------------------------------
+STEP 12 : GRAPH LABELS
+------------------------------------------------------------
+
+plt.title("Age Distribution by Gender and Survival")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Gender")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Age")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays boxplot.
+
+------------------------------------------------------------
+BOXPLOT GRAPH EXPLANATION
+------------------------------------------------------------
+
+This graph compares:
+1. Male age distribution
+2. Female age distribution
+3. Survival status
+
+------------------------------------------------------------
+
+HOW TO READ BOXPLOT
+------------------------------------------------------------
+
+1. Middle Line
+Represents median age.
+
+------------------------------------------------------------
+
+2. Box
+Represents middle 50% data.
+
+------------------------------------------------------------
+
+3. Whiskers
+Represent minimum and maximum range.
+
+------------------------------------------------------------
+
+4. Dots Outside Box
+Represent outliers.
+
+------------------------------------------------------------
+OBSERVATIONS FROM BOXPLOT
+------------------------------------------------------------
+
+1. Females survived more.
+
+Female-survived category has larger spread.
+
+------------------------------------------------------------
+
+2. Children survived more.
+
+Lower age survivors are visible.
+
+------------------------------------------------------------
+
+3. Male passengers had wider age distribution.
+
+Male boxplot spread is larger.
+
+------------------------------------------------------------
+
+4. Elderly males had lower survival.
+
+Higher-age males mostly belong to non-survived group.
+
+------------------------------------------------------------
+STEP 13 : COUNT PLOT
+------------------------------------------------------------
+
+sns.countplot(
+    x='Sex',
+    hue='Survived',
+    data=df
+)
+
+Explanation:
+
+x='Sex'
+Displays gender on X-axis.
+
+------------------------------------------------------------
+
+hue='Survived'
+Uses different colors for survival status.
+
+Purpose:
+To compare survival count gender-wise.
+
+------------------------------------------------------------
+
+plt.title("Gender Wise Survival Count")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays graph.
+
+------------------------------------------------------------
+COUNT PLOT EXPLANATION
+------------------------------------------------------------
+
+Shows:
+1. Male survival count
+2. Female survival count
+
+Observation:
+Female survival count is higher than male.
+
+------------------------------------------------------------
+STEP 14 : AVERAGE AGE BY GENDER
+------------------------------------------------------------
+
+print("\nAverage Age by Gender:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.groupby('Sex')['Age'].mean())
+
+Explanation:
+
+groupby('Sex')
+Groups dataset according to gender.
+
+------------------------------------------------------------
+
+mean()
+Calculates average age.
+
+Purpose:
+To compare average age of males and females.
+
+------------------------------------------------------------
+STEP 15 : AVERAGE AGE BY SURVIVAL
+------------------------------------------------------------
+
+print("\nAverage Age by Survival:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.groupby('Survived')['Age'].mean())
+
+Explanation:
+
+groupby('Survived')
+Groups dataset according to survival status.
+
+------------------------------------------------------------
+
+mean()
+Calculates average age.
+
+Purpose:
+To compare average age of survivors and non-survivors.
+
+------------------------------------------------------------
+STEP 16 : FINAL OBSERVATIONS
+------------------------------------------------------------
+
+print("\nObservations:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print("1. Females survived more than males.")
+
+Explanation:
+Displays observation from graphs.
+
+------------------------------------------------------------
+
+print("2. Children had higher survival chances.")
+
+Explanation:
+Displays child survival observation.
+
+------------------------------------------------------------
+
+print("3. Male passengers had wider age distribution.")
+
+Explanation:
+Displays age spread observation.
+
+------------------------------------------------------------
+
+print("4. Many elderly males did not survive.")
+
+Explanation:
+Displays elderly male survival observation.
+
+------------------------------------------------------------
+
+print("5. Female passengers had better survival ratio.")
+
+Explanation:
+Displays final conclusion.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Box Plot
+Graph showing distribution using quartiles.
+
+------------------------------------------------------------
+
+2. Median
+Middle value of dataset.
+
+------------------------------------------------------------
+
+3. Quartiles
+Values dividing data into four equal parts.
+
+------------------------------------------------------------
+
+4. IQR
+Difference between Q3 and Q1.
+
+------------------------------------------------------------
+
+Formula:
+IQR = Q3 - Q1
+
+------------------------------------------------------------
+
+5. Outlier
+Value far from normal range.
+
+------------------------------------------------------------
+
+6. Count Plot
+Graph showing count of categorical values.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is boxplot?
+Answer:
+Graph showing distribution of data using quartiles.
+
+------------------------------------------------------------
+
+Q2. What is median?
+Answer:
+Middle value of dataset.
+
+------------------------------------------------------------
+
+Q3. What is IQR?
+Answer:
+Difference between Q3 and Q1.
+
+------------------------------------------------------------
+
+Q4. Formula of IQR?
+Answer:
+IQR = Q3 - Q1
+
+------------------------------------------------------------
+
+Q5. What are outliers?
+Answer:
+Values far away from other values.
+
+------------------------------------------------------------
+
+Q6. What does hue mean in seaborn?
+Answer:
+Separates categories using colors.
+
+------------------------------------------------------------
+
+Q7. Why use boxplot?
+Answer:
+To analyze spread, median, quartiles, and outliers.
+
+------------------------------------------------------------
+
+Q8. What does whisker represent?
+Answer:
+Data range excluding outliers.
+
+------------------------------------------------------------
+
+Q9. What does box represent?
+Answer:
+Middle 50% data.
+
+------------------------------------------------------------
+
+Q10. What does line inside box represent?
+Answer:
+Median.
+
+------------------------------------------------------------
+
+Q11. Why females survived more?
+Answer:
+Women and children were prioritized during rescue.
+
+------------------------------------------------------------
+
+Q12. Why use groupby()?
+Answer:
+To group data according to categories.
+
+------------------------------------------------------------
+
+Q13. What is countplot?
+Answer:
+Graph showing frequency/count of categories.
+
+------------------------------------------------------------
+
+Q14. Why use Titanic dataset?
+Answer:
+To analyze passenger survival patterns.
+
+------------------------------------------------------------
+
+Q15. What type of variable is Age?
+Answer:
+Numerical variable.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Change graph color palette
+
+Code:
+palette='Set2'
+
+------------------------------------------------------------
+
+2. Add Age histogram
+
+Code:
+plt.hist(df['Age'])
+
+------------------------------------------------------------
+
+3. Use violin plot
+
+Code:
+sns.violinplot(x='Sex', y='Age', data=df)
+
+------------------------------------------------------------
+
+4. Remove hue
+
+Code:
+sns.boxplot(x='Sex', y='Age', data=df)
+
+------------------------------------------------------------
+
+5. Show only survivors
+
+Code:
+print(df[df['Survived']==1])
+
+------------------------------------------------------------
+
+6. Find maximum age
+
+Code:
+print(df['Age'].max())
+
+------------------------------------------------------------
+
+7. Find minimum age
+
+Code:
+print(df['Age'].min())
+
+------------------------------------------------------------
+
+8. Add swarmplot
+
+Code:
+sns.swarmplot(x='Sex', y='Age', data=df)
+
+------------------------------------------------------------
+
+9. Display only females
+
+Code:
+print(df[df['Sex']=='female'])
+
+------------------------------------------------------------
+
+10. Use stripplot
+
+Code:
+sns.stripplot(x='Sex', y='Age', data=df)
+
+------------------------------------------------------------
+WEAK POINTS IN YOUR CODE
+------------------------------------------------------------
+
+1. Small Dataset
+
+Only 25 rows used.
+
+Actual Titanic dataset contains 891 rows.
+
+------------------------------------------------------------
+
+2. Custom Dataset
+
+You manually created dataset instead of using original Titanic dataset.
+
+If examiner asks:
+Why custom dataset?
+
+Correct Answer:
+“Simplified dataset used for demonstration purpose.”
+
+------------------------------------------------------------
+
+3. Limited Features
+
+Original Titanic dataset contains many more columns:
+1. Cabin
+2. Embarked
+3. SibSp
+4. Parch
+
+Your dataset uses limited features only.

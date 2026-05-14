@@ -1,0 +1,1376 @@
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import precision_score
+from sklearn.metrics import recall_score
+
+# Step 2: Create Dataset
+data = {
+
+    'Age':[19,22,25,28,32,
+           35,40,42,24,27,
+           45,50,21,29,31,
+           26,37,39,23,41],
+
+    'Sex':['Male','Female','Male','Female','Male',
+           'Female','Male','Female','Male','Female',
+           'Male','Female','Male','Female','Male',
+           'Female','Male','Female','Male','Female'],
+
+    'Salary':[19000,25000,32000,45000,52000,
+              58000,65000,70000,30000,35000,
+              85000,90000,22000,48000,51000,
+              33000,60000,62000,28000,72000],
+
+    'Purchased':[0,0,0,1,1,
+                 1,1,1,0,0,
+                 1,1,0,1,1,
+                 0,1,1,0,1]
+}
+# Convert dictionary to DataFrame
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+
+# Step 4: Display Dataset
+print("Dataset:\n")
+print(df)
+
+# Step 5: Display First 5 Rows
+print("\nFirst 5 Rows:\n")
+print(df.head())
+
+# Step 6: Check Shape
+print("\nShape:")
+print(df.shape)
+
+# Step 7: Check Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Step 8: Statistical Summary
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# Step 9: Convert Sex into Numeric
+df['Sex'] = df['Sex'].map({'Male':1, 'Female':0})
+
+print("\nDataset After Encoding:\n")
+print(df.head())
+
+# Step 9: Define X and Y
+X = df[['Age','Sex','Salary']]
+
+y = df['Purchased']
+
+# Step 10: Normalize Features
+scaler = MinMaxScaler()
+
+X = scaler.fit_transform(X)
+
+# Step 11: Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Step 12: Create Logistic Regression Model
+model = LogisticRegression()
+
+# Step 13: Train Model
+model.fit(X_train, y_train)
+
+# Step 14: Prediction
+predictions = model.predict(X_test)
+
+# Step 15: Display Predictions
+print("\nPredictions:\n")
+print(predictions)
+
+# Step 16: Confusion Matrix
+cm = confusion_matrix(y_test, predictions)
+
+print("\nConfusion Matrix:\n")
+print(cm)
+
+# Step 17: Heatmap of Confusion Matrix
+sns.heatmap(cm,
+            annot=True,
+            fmt='d',
+            cmap='Blues')
+
+plt.title("Confusion Matrix")
+
+plt.xlabel("Predicted")
+
+plt.ylabel("Actual")
+
+plt.show()
+
+# Step 18: Accuracy
+accuracy = accuracy_score(y_test, predictions)
+
+print("\nAccuracy:")
+print(accuracy)
+
+# Step 19: Precision
+precision = precision_score(y_test, predictions)
+
+print("\nPrecision:")
+print(precision)
+
+# Step 20: Recall
+recall = recall_score(y_test, predictions)
+
+print("\nRecall:")
+print(recall)
+
+# Step 21: Calculate TP, TN, FP, FN
+TN = cm[0][0]
+
+FP = cm[0][1]
+
+FN = cm[1][0]
+
+TP = cm[1][1]
+
+print("\nTrue Positive:", TP)
+
+print("True Negative:", TN)
+
+print("False Positive:", FP)
+
+print("False Negative:", FN)
+
+# Step 22: Error Rate
+error_rate = 1 - accuracy
+
+print("\nError Rate:")
+print(error_rate)
+
+# Step 23: Scatter Plot with Legend
+
+colors = ['blue' if x == 0 else 'yellow'
+          for x in df['Purchased']]
+
+plt.scatter(df['Age'],
+            df['Salary'],
+            c=colors)
+
+# Labels
+plt.xlabel("Age")
+
+plt.ylabel("Salary")
+
+plt.title("Age vs Salary")
+
+# Custom Legend
+import matplotlib.patches as mpatches
+
+blue_patch = mpatches.Patch(color='blue',
+                            label='Not Purchased')
+
+yellow_patch = mpatches.Patch(color='yellow',
+                              label='Purchased')
+
+plt.legend(handles=[blue_patch, yellow_patch])
+
+plt.show()
+
+
+
+
+
+
+
+
+
+-------------------------------------------------------------------------
+###########################__Explaination__###############################
+
+
+
+
+
+DSBDA Practical 5 : Data Analytics II - Logistic Regression
+
+Aim:
+To implement Logistic Regression on Social Network Ads dataset and evaluate model performance using Confusion Matrix, Accuracy, Precision, Recall, TP, TN, FP, FN, and Error Rate.
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Logistic Regression is a supervised machine learning classification algorithm.
+
+It is used for binary classification problems where output contains only two classes.
+
+Examples:
+1. Purchased / Not Purchased
+2. Spam / Not Spam
+3. Pass / Fail
+
+In this practical:
+0 -> Not Purchased
+1 -> Purchased
+
+Unlike Linear Regression:
+1. Linear Regression predicts continuous values.
+2. Logistic Regression predicts classes/categories.
+
+------------------------------------------------------------
+SIGMOID FUNCTION
+------------------------------------------------------------
+
+Logistic Regression uses Sigmoid Function.
+
+Formula:
+σ(x) = 1 / (1 + e^-x)
+
+Output Range:
+0 to 1
+
+If output > 0.5:
+Class = 1
+
+If output < 0.5:
+Class = 0
+
+------------------------------------------------------------
+DATASET DESCRIPTION
+------------------------------------------------------------
+
+Features:
+1. Age
+2. Sex
+3. Salary
+
+Target:
+4. Purchased
+
+Goal:
+To predict whether customer will purchase product or not.
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. CSV handling
+3. Data analysis
+
+------------------------------------------------------------
+
+import numpy as np
+
+Explanation:
+Imports NumPy library.
+
+Used for:
+1. Numerical operations
+2. Mathematical calculations
+
+------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+Explanation:
+Imports Matplotlib library.
+
+Used for:
+1. Scatter plots
+2. Data visualization
+
+------------------------------------------------------------
+
+import seaborn as sns
+
+Explanation:
+Imports Seaborn library.
+
+Used for:
+1. Heatmap visualization
+2. Statistical plotting
+
+------------------------------------------------------------
+
+from sklearn.model_selection import train_test_split
+
+Explanation:
+Imports train_test_split function.
+
+Used to split dataset into:
+1. Training Data
+2. Testing Data
+
+------------------------------------------------------------
+
+from sklearn.linear_model import LogisticRegression
+
+Explanation:
+Imports Logistic Regression model.
+
+Used for:
+1. Classification
+2. Prediction
+
+------------------------------------------------------------
+
+from sklearn.preprocessing import MinMaxScaler
+
+Explanation:
+Imports MinMaxScaler.
+
+Used for normalization.
+
+Normalization Formula:
+x' = (x - xmin) / (xmax - xmin)
+
+Range after normalization:
+0 to 1
+
+Purpose:
+To bring all feature values into same scale.
+
+------------------------------------------------------------
+
+from sklearn.metrics import confusion_matrix
+
+Explanation:
+Imports confusion matrix function.
+
+Used for evaluating classification performance.
+
+------------------------------------------------------------
+
+from sklearn.metrics import accuracy_score
+
+Explanation:
+Imports function to calculate accuracy.
+
+------------------------------------------------------------
+
+from sklearn.metrics import precision_score
+
+Explanation:
+Imports function to calculate precision.
+
+------------------------------------------------------------
+
+from sklearn.metrics import recall_score
+
+Explanation:
+Imports function to calculate recall.
+
+------------------------------------------------------------
+STEP 2 : CREATE DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary dataset.
+
+Each key:
+Represents column name.
+
+Each list:
+Represents values of that column.
+
+------------------------------------------------------------
+
+'Age':[19,22,25...]
+
+Explanation:
+Stores customer age values.
+
+Feature Type:
+Numerical
+
+------------------------------------------------------------
+
+'Sex':['Male','Female'...]
+
+Explanation:
+Stores gender values.
+
+Feature Type:
+Categorical
+
+------------------------------------------------------------
+
+'Salary':[19000,25000...]
+
+Explanation:
+Stores salary values.
+
+Feature Type:
+Numerical
+
+------------------------------------------------------------
+
+'Purchased':[0,1...]
+
+Explanation:
+Stores target variable.
+
+0 -> Not Purchased
+1 -> Purchased
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends dictionary creation.
+
+------------------------------------------------------------
+STEP 3 : CONVERT INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame:
+Two-dimensional tabular structure.
+
+------------------------------------------------------------
+STEP 4 : SAVE CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves DataFrame into CSV file.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 5 : LOAD DATASET
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file into DataFrame.
+
+------------------------------------------------------------
+STEP 6 : DISPLAY DATASET
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+STEP 7 : DISPLAY FIRST 5 ROWS
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows.
+
+Useful for quick inspection of dataset.
+
+------------------------------------------------------------
+STEP 8 : CHECK SHAPE
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays dimensions of dataset.
+
+Format:
+(rows, columns)
+
+Example:
+(20,4)
+
+Means:
+20 rows and 4 columns.
+
+------------------------------------------------------------
+STEP 9 : CHECK MISSING VALUES
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+Checks missing values.
+
+isnull() finds null values.
+sum() counts missing values.
+
+Purpose:
+Missing values affect machine learning performance.
+
+------------------------------------------------------------
+STEP 10 : STATISTICAL SUMMARY
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+Displays statistical summary.
+
+Includes:
+1. count
+2. mean
+3. standard deviation
+4. minimum
+5. maximum
+6. quartiles
+
+------------------------------------------------------------
+STEP 11 : CONVERT SEX INTO NUMERIC
+------------------------------------------------------------
+
+df['Sex'] = df['Sex'].map({'Male':1, 'Female':0})
+
+Explanation:
+Converts categorical values into numerical values.
+
+Male -> 1
+Female -> 0
+
+Reason:
+Machine learning models require numerical input.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays dataset after encoding.
+
+------------------------------------------------------------
+STEP 12 : DEFINE FEATURES AND TARGET
+------------------------------------------------------------
+
+X = df[['Age','Sex','Salary']]
+
+Explanation:
+Defines independent variables (features).
+
+Features:
+1. Age
+2. Sex
+3. Salary
+
+------------------------------------------------------------
+
+y = df['Purchased']
+
+Explanation:
+Defines dependent variable (target).
+
+Target:
+Purchased
+
+------------------------------------------------------------
+STEP 13 : NORMALIZE FEATURES
+------------------------------------------------------------
+
+scaler = MinMaxScaler()
+
+Explanation:
+Creates MinMaxScaler object.
+
+------------------------------------------------------------
+
+X = scaler.fit_transform(X)
+
+Explanation:
+
+fit():
+Learns minimum and maximum values.
+
+transform():
+Applies normalization.
+
+Result:
+All feature values scaled between 0 and 1.
+
+Purpose:
+1. Improves model performance
+2. Prevents large-value features from dominating
+
+------------------------------------------------------------
+STEP 14 : SPLIT DATASET
+------------------------------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+Explanation:
+
+Splits dataset into:
+1. Training set
+2. Testing set
+
+X_train:
+Training features
+
+X_test:
+Testing features
+
+y_train:
+Training outputs
+
+y_test:
+Testing outputs
+
+------------------------------------------------------------
+
+test_size=0.2
+
+Explanation:
+20% data used for testing.
+
+80% data used for training.
+
+------------------------------------------------------------
+
+random_state=42
+
+Explanation:
+Ensures same random split every execution.
+
+Purpose:
+Reproducibility of results.
+
+------------------------------------------------------------
+STEP 15 : CREATE MODEL
+------------------------------------------------------------
+
+model = LogisticRegression()
+
+Explanation:
+Creates Logistic Regression model object.
+
+At this stage:
+Model is not trained.
+
+------------------------------------------------------------
+STEP 16 : TRAIN MODEL
+------------------------------------------------------------
+
+model.fit(X_train, y_train)
+
+Explanation:
+Trains model using training data.
+
+X_train:
+Input features
+
+y_train:
+Actual outputs
+
+Model learns relationship between features and target.
+
+------------------------------------------------------------
+STEP 17 : PREDICTION
+------------------------------------------------------------
+
+predictions = model.predict(X_test)
+
+Explanation:
+Predicts output for testing data.
+
+Possible outputs:
+0 or 1
+
+------------------------------------------------------------
+
+print(predictions)
+
+Explanation:
+Displays predicted class values.
+
+------------------------------------------------------------
+STEP 18 : CONFUSION MATRIX
+------------------------------------------------------------
+
+cm = confusion_matrix(y_test, predictions)
+
+Explanation:
+Creates confusion matrix.
+
+Confusion Matrix compares:
+1. Actual values
+2. Predicted values
+
+Structure:
+[[TN FP]
+ [FN TP]]
+
+------------------------------------------------------------
+
+print(cm)
+
+Explanation:
+Displays confusion matrix.
+
+------------------------------------------------------------
+CONFUSION MATRIX EXPLANATION
+------------------------------------------------------------
+
+1. True Positive (TP)
+Correctly predicted positive.
+
+Example:
+Customer purchased and model predicted purchased.
+
+------------------------------------------------------------
+
+2. True Negative (TN)
+Correctly predicted negative.
+
+Example:
+Customer did not purchase and model predicted not purchased.
+
+------------------------------------------------------------
+
+3. False Positive (FP)
+Incorrectly predicted positive.
+
+Example:
+Customer did not purchase but model predicted purchased.
+
+Also called:
+Type 1 Error
+
+------------------------------------------------------------
+
+4. False Negative (FN)
+Incorrectly predicted negative.
+
+Example:
+Customer purchased but model predicted not purchased.
+
+Also called:
+Type 2 Error
+
+------------------------------------------------------------
+STEP 19 : HEATMAP
+------------------------------------------------------------
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d',
+            cmap='Blues')
+
+Explanation:
+
+annot=True
+Displays values inside boxes.
+
+fmt='d'
+Displays integer values.
+
+cmap='Blues'
+Uses blue color theme.
+
+Purpose:
+Visual representation of confusion matrix.
+
+------------------------------------------------------------
+
+plt.title("Confusion Matrix")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Predicted")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Actual")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays heatmap.
+
+------------------------------------------------------------
+HEATMAP GRAPH EXPLANATION
+------------------------------------------------------------
+
+Heatmap visually represents confusion matrix.
+
+Dark color:
+Higher values
+
+Light color:
+Lower values
+
+Helps quickly understand model performance.
+
+------------------------------------------------------------
+STEP 20 : ACCURACY
+------------------------------------------------------------
+
+accuracy = accuracy_score(y_test, predictions)
+
+Explanation:
+Calculates model accuracy.
+
+Formula:
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+
+Meaning:
+How many predictions are correct.
+
+------------------------------------------------------------
+
+print(accuracy)
+
+Explanation:
+Displays accuracy value.
+
+------------------------------------------------------------
+STEP 21 : PRECISION
+------------------------------------------------------------
+
+precision = precision_score(y_test, predictions)
+
+Explanation:
+Calculates precision.
+
+Formula:
+Precision = TP / (TP + FP)
+
+Meaning:
+Out of all predicted positives, how many were actually positive.
+
+------------------------------------------------------------
+
+print(precision)
+
+Explanation:
+Displays precision value.
+
+------------------------------------------------------------
+STEP 22 : RECALL
+------------------------------------------------------------
+
+recall = recall_score(y_test, predictions)
+
+Explanation:
+Calculates recall.
+
+Formula:
+Recall = TP / (TP + FN)
+
+Meaning:
+Out of all actual positives, how many correctly predicted.
+
+------------------------------------------------------------
+
+print(recall)
+
+Explanation:
+Displays recall value.
+
+------------------------------------------------------------
+STEP 23 : EXTRACT TP TN FP FN
+------------------------------------------------------------
+
+TN = cm[0][0]
+
+Explanation:
+Extracts True Negative value.
+
+------------------------------------------------------------
+
+FP = cm[0][1]
+
+Explanation:
+Extracts False Positive value.
+
+------------------------------------------------------------
+
+FN = cm[1][0]
+
+Explanation:
+Extracts False Negative value.
+
+------------------------------------------------------------
+
+TP = cm[1][1]
+
+Explanation:
+Extracts True Positive value.
+
+------------------------------------------------------------
+
+print(TP, TN, FP, FN)
+
+Explanation:
+Displays TP, TN, FP, FN values.
+
+------------------------------------------------------------
+STEP 24 : ERROR RATE
+------------------------------------------------------------
+
+error_rate = 1 - accuracy
+
+Explanation:
+Calculates incorrect prediction percentage.
+
+Formula:
+Error Rate = 1 - Accuracy
+
+------------------------------------------------------------
+
+print(error_rate)
+
+Explanation:
+Displays error rate.
+
+------------------------------------------------------------
+STEP 25 : SCATTER PLOT
+------------------------------------------------------------
+
+colors = ['blue' if x == 0 else 'yellow'
+          for x in df['Purchased']]
+
+Explanation:
+Assigns colors based on purchase status.
+
+Blue:
+Not Purchased
+
+Yellow:
+Purchased
+
+------------------------------------------------------------
+
+plt.scatter(df['Age'],
+            df['Salary'],
+            c=colors)
+
+Explanation:
+Creates scatter plot.
+
+X-axis:
+Age
+
+Y-axis:
+Salary
+
+Color:
+Purchase status
+
+------------------------------------------------------------
+
+plt.xlabel("Age")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Salary")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.title("Age vs Salary")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+STEP 26 : CUSTOM LEGEND
+------------------------------------------------------------
+
+import matplotlib.patches as mpatches
+
+Explanation:
+Imports patches module for custom legends.
+
+------------------------------------------------------------
+
+blue_patch = mpatches.Patch(color='blue',
+                            label='Not Purchased')
+
+Explanation:
+Creates blue legend label.
+
+------------------------------------------------------------
+
+yellow_patch = mpatches.Patch(color='yellow',
+                              label='Purchased')
+
+Explanation:
+Creates yellow legend label.
+
+------------------------------------------------------------
+
+plt.legend(handles=[blue_patch, yellow_patch])
+
+Explanation:
+Displays custom legend.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays scatter plot.
+
+------------------------------------------------------------
+SCATTER PLOT EXPLANATION
+------------------------------------------------------------
+
+Scatter plot shows relationship between:
+1. Age
+2. Salary
+3. Purchase behavior
+
+Blue Points:
+Not Purchased
+
+Yellow Points:
+Purchased
+
+Generally:
+Higher salary and age indicate higher purchase probability.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Logistic Regression
+Supervised classification algorithm used for binary classification.
+
+------------------------------------------------------------
+
+2. Classification
+Predicting categories/classes.
+
+------------------------------------------------------------
+
+3. Binary Classification
+Classification containing only two classes.
+
+Example:
+0 and 1
+
+------------------------------------------------------------
+
+4. Normalization
+Scaling values between 0 and 1.
+
+------------------------------------------------------------
+
+5. Confusion Matrix
+Table used to evaluate classification model performance.
+
+------------------------------------------------------------
+
+6. Accuracy
+Ratio of correct predictions to total predictions.
+
+------------------------------------------------------------
+
+7. Precision
+Ratio of correctly predicted positives to total predicted positives.
+
+------------------------------------------------------------
+
+8. Recall
+Ratio of correctly predicted positives to actual positives.
+
+------------------------------------------------------------
+
+9. Error Rate
+Ratio of incorrect predictions.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Logistic Regression?
+Answer:
+Logistic Regression is supervised classification algorithm used for binary classification problems.
+
+------------------------------------------------------------
+
+Q2. Difference between Linear and Logistic Regression?
+
+Answer:
+Linear Regression predicts continuous values.
+Logistic Regression predicts categories/classes.
+
+------------------------------------------------------------
+
+Q3. What is binary classification?
+Answer:
+Classification with two classes.
+
+Example:
+0 and 1
+
+------------------------------------------------------------
+
+Q4. Why use Sigmoid Function?
+Answer:
+To convert output into probability between 0 and 1.
+
+------------------------------------------------------------
+
+Q5. What is normalization?
+Answer:
+Scaling values between 0 and 1.
+
+------------------------------------------------------------
+
+Q6. Why normalization needed?
+Answer:
+To prevent larger-value features from dominating model.
+
+------------------------------------------------------------
+
+Q7. What is confusion matrix?
+Answer:
+Table used to evaluate classification performance.
+
+------------------------------------------------------------
+
+Q8. What is TP?
+Answer:
+Correctly predicted positive.
+
+------------------------------------------------------------
+
+Q9. What is TN?
+Answer:
+Correctly predicted negative.
+
+------------------------------------------------------------
+
+Q10. What is FP?
+Answer:
+Incorrectly predicted positive.
+
+------------------------------------------------------------
+
+Q11. What is FN?
+Answer:
+Incorrectly predicted negative.
+
+------------------------------------------------------------
+
+Q12. What is Accuracy?
+Answer:
+Ratio of correct predictions to total predictions.
+
+------------------------------------------------------------
+
+Q13. What is Precision?
+Answer:
+Ratio of correctly predicted positives to total predicted positives.
+
+------------------------------------------------------------
+
+Q14. What is Recall?
+Answer:
+Ratio of correctly predicted positives to actual positives.
+
+------------------------------------------------------------
+
+Q15. What is Error Rate?
+Answer:
+Ratio of incorrect predictions.
+
+------------------------------------------------------------
+
+Q16. Why convert categorical values into numerical?
+Answer:
+Machine learning models require numerical input.
+
+------------------------------------------------------------
+
+Q17. Why use heatmap?
+Answer:
+To visualize confusion matrix clearly.
+
+------------------------------------------------------------
+
+Q18. Why use Logistic Regression?
+Answer:
+For binary classification problems.
+
+------------------------------------------------------------
+
+Q19. What is train_test_split?
+Answer:
+Function used to divide dataset into training and testing sets.
+
+------------------------------------------------------------
+
+Q20. Why random_state used?
+Answer:
+To get same random split every execution.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Change test size
+
+Code:
+test_size=0.3
+
+------------------------------------------------------------
+
+2. Predict single record
+
+Code:
+model.predict([[25,1,50000]])
+
+------------------------------------------------------------
+
+3. Display coefficients
+
+Code:
+print(model.coef_)
+
+------------------------------------------------------------
+
+4. Display intercept
+
+Code:
+print(model.intercept_)
+
+------------------------------------------------------------
+
+5. Use StandardScaler
+
+Code:
+from sklearn.preprocessing import StandardScaler
+
+------------------------------------------------------------
+
+6. Add new feature
+
+Code:
+X = df[['Age','Sex','Salary','NewColumn']]
+
+------------------------------------------------------------
+
+7. Display classification report
+
+Code:
+from sklearn.metrics import classification_report
+
+------------------------------------------------------------
+
+8. Calculate F1 Score
+
+Code:
+from sklearn.metrics import f1_score
+
+------------------------------------------------------------
+
+9. Use different graph
+
+Code:
+sns.scatterplot(x='Age', y='Salary', hue='Purchased', data=df)
+
+------------------------------------------------------------
+
+10. Remove normalization
+
+Question:
+What happens without normalization?
+
+Answer:
+Features with larger values may dominate model performance.
+
+------------------------------------------------------------
+WEAK POINTS IN YOUR CODE
+------------------------------------------------------------
+
+1. Very Small Dataset
+
+Only 20 rows are used.
+
+Real machine learning datasets are much larger.
+
+------------------------------------------------------------
+
+2. Custom Dataset
+
+Not actual Social_Network_Ads.csv dataset.
+
+If examiner asks:
+Why custom dataset?
+
+Answer:
+“Simplified dataset used for demonstrating Logistic Regression workflow.”
+
+------------------------------------------------------------
+
+3. Scatter Plot Limitation
+
+Scatter plot only shows:
+1. Age
+2. Salary
+
+But model also uses:
+Sex
+
+So graph does not fully represent model behavior.

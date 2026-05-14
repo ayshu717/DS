@@ -1,0 +1,1041 @@
+# Step 1: Import Libraries
+import pandas as pd
+import seaborn as sns
+import numpy as np
+
+# Step 2: Create Dataset
+data = {
+
+    'Name':['A','B','C','D','E',
+            'F','G','H','I','J',
+            'K','L','M','N','O',
+            'P','Q','R','S','T'],
+
+    'Age_Group':['Young','Young','Adult','Adult','Senior',
+                 'Senior','Young','Adult','Senior','Young',
+                 'Adult','Senior','Young','Adult','Senior',
+                 'Young','Adult','Senior','Young','Adult'],
+
+    'Income':[25000,27000,45000,47000,52000,
+              54000,29000,49000,58000,30000,
+              46000,56000,31000,48000,60000,
+              32000,50000,62000,34000,51000]
+}
+# Convert dictionary to DataFrame
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+# Step 4: Display Dataset
+print("Dataset:\n")
+print(df)
+
+# Step 5: Check Shape
+print("\nShape of Dataset:")
+print(df.shape)
+
+# Step 6: Display First 5 Rows
+print("\nFirst 5 Rows:\n")
+print(df.head())
+
+# Step 7: Group Dataset by Age_Group
+group = df.groupby('Age_Group')['Income']
+
+# Step 8: Mean
+print("\nMean:\n")
+print(group.mean())
+
+# Step 9: Median
+print("\nMedian:\n")
+print(group.median())
+
+# Step 10: Minimum
+print("\nMinimum:\n")
+print(group.min())
+
+# Step 11: Maximum
+print("\nMaximum:\n")
+print(group.max())
+
+# Step 12: Standard Deviation
+print("\nStandard Deviation:\n")
+print(group.std())
+
+# Step 13: Variance
+print("\nVariance:\n")
+print(group.var())
+
+# Step 14: Complete Statistical Summary
+print("\nComplete Summary:\n")
+print(group.describe())
+
+# Step 15: Create List for Each Category
+young = df[df['Age_Group'] == 'Young']['Income'].tolist()
+
+adult = df[df['Age_Group'] == 'Adult']['Income'].tolist()
+
+senior = df[df['Age_Group'] == 'Senior']['Income'].tolist()
+
+print("\nYoung Income List:")
+print(young)
+
+print("\nAdult Income List:")
+print(adult)
+
+print("\nSenior Income List:")
+print(senior)
+
+# Step 16: Load Iris Dataset
+data = {
+
+    'sepal_length':[5.1,4.9,4.7,4.6,5.0,
+                    5.4,4.6,5.0,5.2,5.5,
+                    6.4,6.9,5.5,6.5,5.7,
+                    6.3,4.9,6.6,5.2,5.0,
+                    6.3,5.8,7.1,6.3,6.5],
+
+    'sepal_width':[3.5,3.0,3.2,3.1,3.6,
+                   3.9,3.4,3.4,3.5,4.2,
+                   3.2,3.1,2.3,2.8,2.8,
+                   3.3,2.4,2.9,2.7,2.0,
+                   3.3,2.7,3.0,2.9,3.0],
+
+    'petal_length':[1.4,1.4,1.3,1.5,1.4,
+                    1.7,1.4,1.5,1.5,1.4,
+                    4.5,4.9,4.0,4.6,4.5,
+                    4.7,3.3,4.6,3.9,3.5,
+                    6.0,5.1,5.9,5.6,5.8],
+
+    'petal_width':[0.2,0.2,0.2,0.2,0.2,
+                   0.4,0.3,0.2,0.2,0.2,
+                   1.5,1.5,1.3,1.5,1.3,
+                   1.6,1.0,1.3,1.4,1.0,
+                   2.5,1.9,2.1,1.8,2.2],
+
+    'species':['setosa','setosa','setosa','setosa','setosa',
+               'setosa','setosa','setosa','setosa','setosa',
+               'versicolor','versicolor','versicolor','versicolor','versicolor',
+               'versicolor','versicolor','versicolor','versicolor','versicolor',
+               'virginica','virginica','virginica','virginica','virginica']
+}
+
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+iris = pd.read_csv("data.csv")
+
+# Step 17: Display Iris Dataset
+print("\nIris Dataset:\n")
+print(iris.head())
+
+# Step 18: Iris Dataset Shape
+print("\nIris Shape:")
+print(iris.shape)
+
+# Step 19: Statistical Details Species Wise
+print("\nSpecies Wise Statistics:\n")
+print(iris.groupby('species').describe())
+
+# Step 20: Percentiles
+print("\nPercentiles:\n")
+
+print(iris.groupby('species').quantile([0.25,0.50,0.75]))
+
+
+
+
+
+
+
+
+_----------------------------------------------------------------------------
+
+###################____Explaination______############################
+
+
+DSBDA Practical 3 : Descriptive Statistics - Measures of Central Tendency and Variability
+
+Aim:
+To calculate statistical measures such as mean, median, minimum, maximum, standard deviation, variance, and percentiles using grouped datasets and Iris dataset.
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. CSV handling
+3. Data analysis
+4. Statistical operations
+
+------------------------------------------------------------
+
+import seaborn as sns
+
+Explanation:
+Imports Seaborn library.
+
+Used for:
+1. Statistical visualization
+2. Graph plotting
+
+Weak Point:
+Seaborn is imported but not used in this code.
+
+If examiner asks:
+Why imported seaborn?
+
+Answer:
+“It can be used for visualization, but not used in this program.”
+
+------------------------------------------------------------
+
+import numpy as np
+
+Explanation:
+Imports NumPy library.
+
+Used for:
+1. Numerical operations
+2. Mathematical calculations
+
+------------------------------------------------------------
+STEP 2 : CREATE DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary named data.
+
+Each key:
+Represents column name.
+
+Each list:
+Represents values of that column.
+
+------------------------------------------------------------
+
+'Name':['A','B','C'...]
+
+Explanation:
+Stores names of people.
+
+------------------------------------------------------------
+
+'Age_Group':['Young','Adult','Senior'...]
+
+Explanation:
+Stores categorical values.
+
+Categories:
+1. Young
+2. Adult
+3. Senior
+
+------------------------------------------------------------
+
+'Income':[25000,27000,45000...]
+
+Explanation:
+Stores numerical income values.
+
+Income is quantitative variable.
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends dictionary creation.
+
+------------------------------------------------------------
+STEP 3 : CONVERT INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame:
+Two-dimensional tabular structure containing rows and columns.
+
+------------------------------------------------------------
+STEP 4 : SAVE CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves DataFrame into CSV file named data.csv.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 5 : LOAD CSV FILE
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file and stores it into DataFrame.
+
+------------------------------------------------------------
+STEP 6 : DISPLAY DATASET
+------------------------------------------------------------
+
+print("Dataset:\n")
+
+Explanation:
+Prints heading Dataset.
+
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+STEP 7 : CHECK SHAPE
+------------------------------------------------------------
+
+print("\nShape of Dataset:")
+
+Explanation:
+Prints heading for shape.
+
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays dimensions of dataset.
+
+Format:
+(rows, columns)
+
+Example:
+(20,3)
+
+Means:
+20 rows and 3 columns.
+
+------------------------------------------------------------
+STEP 8 : DISPLAY FIRST 5 ROWS
+------------------------------------------------------------
+
+print("\nFirst 5 Rows:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows of dataset.
+
+------------------------------------------------------------
+STEP 9 : GROUP DATASET
+------------------------------------------------------------
+
+group = df.groupby('Age_Group')['Income']
+
+Explanation:
+Groups Income according to Age_Group.
+
+Groups:
+1. Young
+2. Adult
+3. Senior
+
+Purpose:
+To calculate category-wise statistics.
+
+------------------------------------------------------------
+STEP 10 : MEAN
+------------------------------------------------------------
+
+print("\nMean:\n")
+
+Explanation:
+Prints heading Mean.
+
+------------------------------------------------------------
+
+print(group.mean())
+
+Explanation:
+Calculates average income for each age group.
+
+Formula:
+Mean = Sum of values / Total number of values
+
+------------------------------------------------------------
+STEP 11 : MEDIAN
+------------------------------------------------------------
+
+print("\nMedian:\n")
+
+Explanation:
+Prints heading Median.
+
+------------------------------------------------------------
+
+print(group.median())
+
+Explanation:
+Calculates median income.
+
+Median:
+Middle value after sorting data.
+
+------------------------------------------------------------
+STEP 12 : MINIMUM
+------------------------------------------------------------
+
+print("\nMinimum:\n")
+
+Explanation:
+Prints heading Minimum.
+
+------------------------------------------------------------
+
+print(group.min())
+
+Explanation:
+Displays smallest income value in each group.
+
+------------------------------------------------------------
+STEP 13 : MAXIMUM
+------------------------------------------------------------
+
+print("\nMaximum:\n")
+
+Explanation:
+Prints heading Maximum.
+
+------------------------------------------------------------
+
+print(group.max())
+
+Explanation:
+Displays largest income value in each group.
+
+------------------------------------------------------------
+STEP 14 : STANDARD DEVIATION
+------------------------------------------------------------
+
+print("\nStandard Deviation:\n")
+
+Explanation:
+Prints heading Standard Deviation.
+
+------------------------------------------------------------
+
+print(group.std())
+
+Explanation:
+Calculates standard deviation.
+
+Standard deviation measures spread of data from mean.
+
+Low standard deviation:
+Values are close to mean.
+
+High standard deviation:
+Values are spread far from mean.
+
+------------------------------------------------------------
+STEP 15 : VARIANCE
+------------------------------------------------------------
+
+print("\nVariance:\n")
+
+Explanation:
+Prints heading Variance.
+
+------------------------------------------------------------
+
+print(group.var())
+
+Explanation:
+Calculates variance.
+
+Variance measures variability of data.
+
+Formula:
+Variance = Square of standard deviation
+
+------------------------------------------------------------
+STEP 16 : COMPLETE SUMMARY
+------------------------------------------------------------
+
+print("\nComplete Summary:\n")
+
+Explanation:
+Prints heading Complete Summary.
+
+------------------------------------------------------------
+
+print(group.describe())
+
+Explanation:
+Displays complete statistical summary.
+
+Includes:
+1. count
+2. mean
+3. std
+4. min
+5. 25%
+6. 50%
+7. 75%
+8. max
+
+------------------------------------------------------------
+STEP 17 : CREATE YOUNG INCOME LIST
+------------------------------------------------------------
+
+young = df[df['Age_Group'] == 'Young']['Income'].tolist()
+
+Explanation:
+Filters Young category incomes and converts them into list.
+
+------------------------------------------------------------
+STEP 18 : CREATE ADULT INCOME LIST
+------------------------------------------------------------
+
+adult = df[df['Age_Group'] == 'Adult']['Income'].tolist()
+
+Explanation:
+Filters Adult category incomes and converts them into list.
+
+------------------------------------------------------------
+STEP 19 : CREATE SENIOR INCOME LIST
+------------------------------------------------------------
+
+senior = df[df['Age_Group'] == 'Senior']['Income'].tolist()
+
+Explanation:
+Filters Senior category incomes and converts them into list.
+
+------------------------------------------------------------
+STEP 20 : DISPLAY LISTS
+------------------------------------------------------------
+
+print("\nYoung Income List:")
+
+Explanation:
+Prints heading for Young list.
+
+------------------------------------------------------------
+
+print(young)
+
+Explanation:
+Displays Young income list.
+
+------------------------------------------------------------
+
+print("\nAdult Income List:")
+
+Explanation:
+Prints heading for Adult list.
+
+------------------------------------------------------------
+
+print(adult)
+
+Explanation:
+Displays Adult income list.
+
+------------------------------------------------------------
+
+print("\nSenior Income List:")
+
+Explanation:
+Prints heading for Senior list.
+
+------------------------------------------------------------
+
+print(senior)
+
+Explanation:
+Displays Senior income list.
+
+------------------------------------------------------------
+STEP 21 : CREATE IRIS DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary for Iris dataset.
+
+------------------------------------------------------------
+
+'sepal_length':[5.1,4.9...]
+
+Explanation:
+Stores sepal length values.
+
+------------------------------------------------------------
+
+'sepal_width':[3.5,3.0...]
+
+Explanation:
+Stores sepal width values.
+
+------------------------------------------------------------
+
+'petal_length':[1.4,1.4...]
+
+Explanation:
+Stores petal length values.
+
+------------------------------------------------------------
+
+'petal_width':[0.2,0.2...]
+
+Explanation:
+Stores petal width values.
+
+------------------------------------------------------------
+
+'species':['setosa','versicolor','virginica']
+
+Explanation:
+Stores flower species names.
+
+Species:
+1. setosa
+2. versicolor
+3. virginica
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends Iris dataset dictionary.
+
+------------------------------------------------------------
+STEP 22 : CONVERT IRIS DATASET INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts Iris dictionary into DataFrame.
+
+------------------------------------------------------------
+STEP 23 : SAVE IRIS CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves Iris dataset into CSV file.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 24 : LOAD IRIS DATASET
+------------------------------------------------------------
+
+iris = pd.read_csv("data.csv")
+
+Explanation:
+Reads Iris CSV file into DataFrame.
+
+------------------------------------------------------------
+STEP 25 : DISPLAY IRIS DATASET
+------------------------------------------------------------
+
+print("\nIris Dataset:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(iris.head())
+
+Explanation:
+Displays first 5 rows of Iris dataset.
+
+------------------------------------------------------------
+STEP 26 : IRIS SHAPE
+------------------------------------------------------------
+
+print("\nIris Shape:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(iris.shape)
+
+Explanation:
+Displays dimensions of Iris dataset.
+
+------------------------------------------------------------
+STEP 27 : SPECIES WISE STATISTICS
+------------------------------------------------------------
+
+print("\nSpecies Wise Statistics:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(iris.groupby('species').describe())
+
+Explanation:
+Groups Iris dataset according to species.
+
+Calculates statistical summary for each species.
+
+Includes:
+1. count
+2. mean
+3. std
+4. minimum
+5. quartiles
+6. maximum
+
+Species:
+1. setosa
+2. versicolor
+3. virginica
+
+------------------------------------------------------------
+STEP 28 : PERCENTILES
+------------------------------------------------------------
+
+print("\nPercentiles:\n")
+
+Explanation:
+Prints heading for percentiles.
+
+------------------------------------------------------------
+
+print(iris.groupby('species').quantile([0.25,0.50,0.75]))
+
+Explanation:
+Calculates percentiles species-wise.
+
+Percentiles:
+1. 25%
+2. 50% (Median)
+3. 75%
+
+Purpose:
+To understand data distribution.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Mean
+Average value of dataset.
+
+Formula:
+Mean = Sum of values / Total values
+
+------------------------------------------------------------
+
+2. Median
+Middle value after sorting dataset.
+
+------------------------------------------------------------
+
+3. Minimum
+Smallest value in dataset.
+
+------------------------------------------------------------
+
+4. Maximum
+Largest value in dataset.
+
+------------------------------------------------------------
+
+5. Standard Deviation
+Measures spread of data from mean.
+
+------------------------------------------------------------
+
+6. Variance
+Square of standard deviation.
+
+------------------------------------------------------------
+
+7. Percentile
+Value below which certain percentage of observations lie.
+
+------------------------------------------------------------
+
+8. Descriptive Statistics
+Methods used to summarize and describe dataset.
+
+------------------------------------------------------------
+
+9. Central Tendency
+Measure representing center of dataset.
+
+Examples:
+1. Mean
+2. Median
+3. Mode
+
+------------------------------------------------------------
+
+10. Variability
+Measures spread or dispersion of data.
+
+Examples:
+1. Variance
+2. Standard deviation
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is descriptive statistics?
+Answer:
+Descriptive statistics summarizes and describes dataset.
+
+------------------------------------------------------------
+
+Q2. What is mean?
+Answer:
+Mean is average value.
+
+------------------------------------------------------------
+
+Q3. What is median?
+Answer:
+Median is middle value after sorting data.
+
+------------------------------------------------------------
+
+Q4. What is standard deviation?
+Answer:
+Standard deviation measures spread of data from mean.
+
+------------------------------------------------------------
+
+Q5. What is variance?
+Answer:
+Variance is square of standard deviation.
+
+------------------------------------------------------------
+
+Q6. What is percentile?
+Answer:
+Percentile is value below which certain percentage of observations lie.
+
+------------------------------------------------------------
+
+Q7. What is groupby()?
+Answer:
+groupby() groups data according to categorical variable.
+
+------------------------------------------------------------
+
+Q8. Why use groupby()?
+Answer:
+To perform category-wise analysis.
+
+------------------------------------------------------------
+
+Q9. What is qualitative variable?
+Answer:
+Qualitative variable contains categories or labels.
+
+Example:
+Young, Adult, Senior
+
+------------------------------------------------------------
+
+Q10. What is quantitative variable?
+Answer:
+Quantitative variable contains numerical values.
+
+Example:
+Income
+
+------------------------------------------------------------
+
+Q11. What does describe() function do?
+Answer:
+describe() gives statistical summary.
+
+------------------------------------------------------------
+
+Q12. What is DataFrame?
+Answer:
+DataFrame is two-dimensional tabular data structure in Pandas.
+
+------------------------------------------------------------
+
+Q13. What is central tendency?
+Answer:
+Central tendency represents center point of dataset.
+
+------------------------------------------------------------
+
+Q14. What is variability?
+Answer:
+Variability represents spread of dataset.
+
+------------------------------------------------------------
+
+Q15. What is Iris dataset?
+Answer:
+Iris dataset is famous dataset used for classification and statistical analysis.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Calculate mode
+
+Code:
+print(group.apply(pd.Series.mode))
+
+------------------------------------------------------------
+
+2. Display last 5 rows
+
+Code:
+print(df.tail())
+
+------------------------------------------------------------
+
+3. Display datatypes
+
+Code:
+print(df.dtypes)
+
+------------------------------------------------------------
+
+4. Calculate only mean and standard deviation
+
+Code:
+print(group.agg(['mean','std']))
+
+------------------------------------------------------------
+
+5. Display only Setosa species
+
+Code:
+print(iris[iris['species']=='setosa'])
+
+------------------------------------------------------------
+
+6. Find average petal length
+
+Code:
+print(iris.groupby('species')['petal_length'].mean())
+
+------------------------------------------------------------
+
+7. Find maximum income
+
+Code:
+print(df['Income'].max())
+
+------------------------------------------------------------
+
+8. Find minimum income
+
+Code:
+print(df['Income'].min())
+
+------------------------------------------------------------
+
+9. Calculate variance of petal width
+
+Code:
+print(iris.groupby('species')['petal_width'].var())
+
+------------------------------------------------------------
+
+10. Find median income
+
+Code:
+print(df['Income'].median())
+
+------------------------------------------------------------
+IMPORTANT POINTS TO SAY IN VIVA
+------------------------------------------------------------
+
+1. groupby() is used for category-wise analysis.
+2. Mean represents average value.
+3. Median represents middle value.
+4. Standard deviation measures spread of data.
+5. Variance measures variability.
+6. describe() gives statistical summary.
+7. Percentiles help understand data distribution.
+8. Iris dataset is widely used for statistical analysis.
+9. Central tendency represents center of dataset.
+10. Variability represents spread of data.
+
+------------------------------------------------------------
+WEAK POINT IN YOUR CODE
+------------------------------------------------------------
+
+You overwrite data.csv twice.
+
+First:
+Income dataset
+
+Second:
+Iris dataset
+
+In real-world projects:
+Different filenames are preferred.
+
+If examiner asks:
+Why same filename used?
+
+Answer:
+“Used for simplicity and demonstration purpose.”

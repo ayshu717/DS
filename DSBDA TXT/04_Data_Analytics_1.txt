@@ -1,0 +1,1001 @@
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Step 2: Create Dataset
+data = {
+
+    'City':['Pune','Mumbai','Pune','Delhi','Mumbai',
+            'Pune','Delhi','Mumbai','Pune','Delhi',
+            'Mumbai','Pune','Delhi','Mumbai','Pune',
+            'Delhi','Mumbai','Pune','Delhi','Mumbai'],
+
+    'Bedrooms':[2,2,3,3,4,
+                4,5,5,6,6,
+                2,3,3,4,4,
+                5,5,6,6,7],
+
+    'Age':[15,20,18,12,10,
+           8,25,30,5,7,
+           22,17,14,28,35,
+           40,32,26,9,6],
+
+    'Price':[3000000,3500000,4500000,5500000,6500000,
+             7000000,8000000,8500000,9500000,10000000,
+             3200000,4300000,4800000,5800000,6700000,
+             7300000,8200000,9000000,9800000,10500000]
+}
+# Convert dictionary to DataFrame
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+
+# Step 4: Display Dataset
+print("Dataset:\n")
+print(df)
+
+# Step 5: Display First 5 Rows
+print("\nFirst 5 Rows:\n")
+print(df.head())
+
+# Step 6: Check Shape
+print("\nShape:")
+print(df.shape)
+
+# Step 7: Check Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Step 8: Convert City into Numeric
+encoder = LabelEncoder()
+
+df['City'] = encoder.fit_transform(df['City'])
+
+print("\nCity After Encoding:\n")
+print(df[['City']].head())
+
+# Step 9: Statistical Summary
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# Step 10: Define Independent and Dependent Variables
+X = df[['City','Bedrooms','Age']]
+
+y = df['Price']
+
+# Step 11: Normalize Features
+scaler = MinMaxScaler()
+
+X = scaler.fit_transform(X)
+
+# Step 12: Split Dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Step 13: Create Model
+model = LinearRegression()
+
+# Step 14: Train Model
+model.fit(X_train, y_train)
+
+# Step 15: Prediction
+predictions = model.predict(X_test)
+
+# Step 16: Actual vs Predicted
+result = pd.DataFrame({
+    'Actual_Price': y_test,
+    'Predicted_Price': predictions
+})
+
+print("\nActual vs Predicted:\n")
+print(result)
+
+# Step 17: Mean Squared Error
+mse = mean_squared_error(y_test, predictions)
+
+print("\nMean Squared Error:")
+print(mse)
+
+# Step 18: Root Mean Squared Error
+rmse = np.sqrt(mse)
+
+print("\nRoot Mean Squared Error:")
+print(rmse)
+
+# Step 19: R2 Score
+r2 = r2_score(y_test, predictions)
+
+print("\nR2 Score:")
+print(r2)
+
+# Step 20: Scatter Plot
+plt.scatter(y_test, predictions)
+
+plt.xlabel("Actual Price")
+
+plt.ylabel("Predicted Price")
+
+plt.title("Actual vs Predicted House Prices")
+
+plt.show()
+
+
+
+
+
+
+
+--------------------------------------------------------------------------
+
+######################__Explaination__###########################
+
+
+DSBDA Practical 4 : Data Analytics I - Linear Regression
+
+Aim:
+To create a Linear Regression model for predicting house prices using house features such as City, Bedrooms, and Age.
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Linear Regression is a supervised machine learning algorithm used to predict continuous numerical values.
+
+Examples:
+1. House Price
+2. Salary
+3. Temperature
+
+In this practical:
+Independent Variables:
+1. City
+2. Bedrooms
+3. Age
+
+Dependent Variable:
+1. Price
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. CSV handling
+3. Data analysis
+
+------------------------------------------------------------
+
+import numpy as np
+
+Explanation:
+Imports NumPy library.
+
+Used for:
+1. Numerical operations
+2. Square root calculation
+
+------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+Explanation:
+Imports Matplotlib library.
+
+Used for:
+1. Data visualization
+2. Scatter plots
+
+------------------------------------------------------------
+
+from sklearn.model_selection import train_test_split
+
+Explanation:
+Imports train_test_split function.
+
+Used for splitting dataset into:
+1. Training data
+2. Testing data
+
+------------------------------------------------------------
+
+from sklearn.linear_model import LinearRegression
+
+Explanation:
+Imports Linear Regression model.
+
+Used for:
+1. Training regression model
+2. Predicting prices
+
+------------------------------------------------------------
+
+from sklearn.preprocessing import LabelEncoder, MinMaxScaler
+
+Explanation:
+
+1. LabelEncoder
+Converts categorical data into numerical values.
+
+Example:
+Delhi -> 0
+Mumbai -> 1
+Pune -> 2
+
+2. MinMaxScaler
+Used for normalization.
+
+Scales values between 0 and 1.
+
+Formula:
+x' = (x - xmin) / (xmax - xmin)
+
+------------------------------------------------------------
+
+from sklearn.metrics import mean_squared_error, r2_score
+
+Explanation:
+
+1. mean_squared_error
+Measures prediction error.
+
+2. r2_score
+Measures model accuracy.
+
+------------------------------------------------------------
+STEP 2 : CREATE DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary dataset.
+
+Each key:
+Represents column name.
+
+Each list:
+Represents column values.
+
+------------------------------------------------------------
+
+'City':['Pune','Mumbai','Delhi'...]
+
+Explanation:
+Stores city names.
+
+Categorical variable.
+
+------------------------------------------------------------
+
+'Bedrooms':[2,3,4...]
+
+Explanation:
+Stores number of bedrooms.
+
+Numerical feature.
+
+------------------------------------------------------------
+
+'Age':[15,20,18...]
+
+Explanation:
+Stores age of houses.
+
+Numerical feature.
+
+------------------------------------------------------------
+
+'Price':[3000000,3500000...]
+
+Explanation:
+Stores house prices.
+
+Target variable.
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends dictionary creation.
+
+------------------------------------------------------------
+STEP 3 : CONVERT INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame:
+Two-dimensional tabular structure.
+
+------------------------------------------------------------
+STEP 4 : SAVE CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves dataset into CSV file.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 5 : LOAD DATASET
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file into DataFrame.
+
+------------------------------------------------------------
+STEP 6 : DISPLAY DATASET
+------------------------------------------------------------
+
+print("Dataset:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+STEP 7 : DISPLAY FIRST 5 ROWS
+------------------------------------------------------------
+
+print("\nFirst 5 Rows:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows.
+
+------------------------------------------------------------
+STEP 8 : CHECK SHAPE
+------------------------------------------------------------
+
+print("\nShape:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays dimensions of dataset.
+
+Format:
+(rows, columns)
+
+------------------------------------------------------------
+STEP 9 : CHECK MISSING VALUES
+------------------------------------------------------------
+
+print("\nMissing Values:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+Checks missing values.
+
+isnull() finds null values.
+sum() counts missing values.
+
+------------------------------------------------------------
+STEP 10 : CONVERT CITY INTO NUMERIC
+------------------------------------------------------------
+
+encoder = LabelEncoder()
+
+Explanation:
+Creates LabelEncoder object.
+
+------------------------------------------------------------
+
+df['City'] = encoder.fit_transform(df['City'])
+
+Explanation:
+Converts categorical city names into numerical values.
+
+Example:
+Delhi -> 0
+Mumbai -> 1
+Pune -> 2
+
+Machine learning models require numerical input.
+
+------------------------------------------------------------
+
+print(df[['City']].head())
+
+Explanation:
+Displays encoded city values.
+
+------------------------------------------------------------
+STEP 11 : STATISTICAL SUMMARY
+------------------------------------------------------------
+
+print("\nStatistical Summary:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+Displays statistical summary.
+
+Includes:
+1. mean
+2. std
+3. min
+4. max
+5. quartiles
+
+------------------------------------------------------------
+STEP 12 : DEFINE INDEPENDENT AND DEPENDENT VARIABLES
+------------------------------------------------------------
+
+X = df[['City','Bedrooms','Age']]
+
+Explanation:
+Defines independent variables (features).
+
+Features:
+1. City
+2. Bedrooms
+3. Age
+
+------------------------------------------------------------
+
+y = df['Price']
+
+Explanation:
+Defines dependent variable (target).
+
+Target:
+Price
+
+------------------------------------------------------------
+STEP 13 : NORMALIZE FEATURES
+------------------------------------------------------------
+
+scaler = MinMaxScaler()
+
+Explanation:
+Creates MinMaxScaler object.
+
+------------------------------------------------------------
+
+X = scaler.fit_transform(X)
+
+Explanation:
+Normalizes features between 0 and 1.
+
+Purpose:
+1. Improves model performance
+2. Brings all values to same scale
+
+------------------------------------------------------------
+STEP 14 : SPLIT DATASET
+------------------------------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+Explanation:
+
+Splits dataset into:
+1. Training set
+2. Testing set
+
+test_size=0.2
+20% data used for testing.
+
+80% used for training.
+
+random_state=42
+Ensures same random split every execution.
+
+------------------------------------------------------------
+STEP 15 : CREATE MODEL
+------------------------------------------------------------
+
+model = LinearRegression()
+
+Explanation:
+Creates Linear Regression model object.
+
+------------------------------------------------------------
+STEP 16 : TRAIN MODEL
+------------------------------------------------------------
+
+model.fit(X_train, y_train)
+
+Explanation:
+Trains model using training data.
+
+X_train:
+Input features
+
+y_train:
+Actual prices
+
+------------------------------------------------------------
+STEP 17 : PREDICTION
+------------------------------------------------------------
+
+predictions = model.predict(X_test)
+
+Explanation:
+Predicts house prices using testing data.
+
+------------------------------------------------------------
+STEP 18 : ACTUAL VS PREDICTED
+------------------------------------------------------------
+
+result = pd.DataFrame({
+    'Actual_Price': y_test,
+    'Predicted_Price': predictions
+})
+
+Explanation:
+Creates DataFrame comparing:
+1. Actual prices
+2. Predicted prices
+
+------------------------------------------------------------
+
+print(result)
+
+Explanation:
+Displays comparison table.
+
+------------------------------------------------------------
+STEP 19 : MEAN SQUARED ERROR
+------------------------------------------------------------
+
+mse = mean_squared_error(y_test, predictions)
+
+Explanation:
+Calculates Mean Squared Error.
+
+Formula:
+MSE = (1/n) * Σ(y - ŷ)^2
+
+Lower MSE:
+Better model
+
+Higher MSE:
+Poor predictions
+
+------------------------------------------------------------
+
+print(mse)
+
+Explanation:
+Displays Mean Squared Error.
+
+------------------------------------------------------------
+STEP 20 : ROOT MEAN SQUARED ERROR
+------------------------------------------------------------
+
+rmse = np.sqrt(mse)
+
+Explanation:
+Calculates square root of MSE.
+
+Formula:
+RMSE = √MSE
+
+RMSE gives error in original units.
+
+------------------------------------------------------------
+
+print(rmse)
+
+Explanation:
+Displays RMSE value.
+
+------------------------------------------------------------
+STEP 21 : R2 SCORE
+------------------------------------------------------------
+
+r2 = r2_score(y_test, predictions)
+
+Explanation:
+Calculates R² Score.
+
+Formula:
+R² = 1 - (SSres / SStot)
+
+Range:
+0 to 1
+
+Closer to 1:
+Better accuracy
+
+------------------------------------------------------------
+
+print(r2)
+
+Explanation:
+Displays R² Score.
+
+------------------------------------------------------------
+STEP 22 : SCATTER PLOT
+------------------------------------------------------------
+
+plt.scatter(y_test, predictions)
+
+Explanation:
+Creates scatter plot.
+
+X-axis:
+Actual prices
+
+Y-axis:
+Predicted prices
+
+Purpose:
+To compare actual and predicted values.
+
+------------------------------------------------------------
+
+plt.xlabel("Actual Price")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Predicted Price")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.title("Actual vs Predicted House Prices")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays scatter plot.
+
+------------------------------------------------------------
+GRAPH EXPLANATION
+------------------------------------------------------------
+
+Scatter Plot compares:
+1. Actual house prices
+2. Predicted house prices
+
+If points are close to straight line:
+Model predictions are good.
+
+If points are highly scattered:
+Predictions are poor.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Linear Regression
+Algorithm used for predicting continuous values.
+
+------------------------------------------------------------
+
+2. Independent Variable
+Input feature used for prediction.
+
+Examples:
+1. City
+2. Bedrooms
+3. Age
+
+------------------------------------------------------------
+
+3. Dependent Variable
+Target variable to predict.
+
+Example:
+Price
+
+------------------------------------------------------------
+
+4. Training Data
+Data used for training model.
+
+------------------------------------------------------------
+
+5. Testing Data
+Data used for testing model performance.
+
+------------------------------------------------------------
+
+6. Normalization
+Scaling values between 0 and 1.
+
+------------------------------------------------------------
+
+7. MSE
+Average squared prediction error.
+
+------------------------------------------------------------
+
+8. RMSE
+Square root of MSE.
+
+------------------------------------------------------------
+
+9. R² Score
+Measures model accuracy.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Linear Regression?
+Answer:
+Linear Regression is supervised machine learning algorithm used for predicting continuous values.
+
+------------------------------------------------------------
+
+Q2. What is supervised learning?
+Answer:
+Learning using labeled data.
+
+------------------------------------------------------------
+
+Q3. What are independent variables?
+Answer:
+Input variables used for prediction.
+
+------------------------------------------------------------
+
+Q4. What is dependent variable?
+Answer:
+Output variable to predict.
+
+------------------------------------------------------------
+
+Q5. Why convert categorical data into numerical?
+Answer:
+Machine learning models work only with numerical data.
+
+------------------------------------------------------------
+
+Q6. Why normalization used?
+Answer:
+To scale features into same range.
+
+------------------------------------------------------------
+
+Q7. What is train_test_split?
+Answer:
+Used to divide dataset into training and testing sets.
+
+------------------------------------------------------------
+
+Q8. What is test_size=0.2?
+Answer:
+20% data used for testing.
+
+------------------------------------------------------------
+
+Q9. What is random_state?
+Answer:
+Ensures same random split every execution.
+
+------------------------------------------------------------
+
+Q10. What is MSE?
+Answer:
+Mean Squared Error measures prediction error.
+
+------------------------------------------------------------
+
+Q11. What is RMSE?
+Answer:
+Root Mean Squared Error is square root of MSE.
+
+------------------------------------------------------------
+
+Q12. What is R² Score?
+Answer:
+R² Score measures model accuracy.
+
+------------------------------------------------------------
+
+Q13. Ideal value of R² Score?
+Answer:
+Closer to 1.
+
+------------------------------------------------------------
+
+Q14. Why use scatter plot?
+Answer:
+To compare actual and predicted values.
+
+------------------------------------------------------------
+
+Q15. What is LabelEncoder?
+Answer:
+LabelEncoder converts categorical values into numerical values.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Change test size
+
+Code:
+test_size=0.3
+
+------------------------------------------------------------
+
+2. Add another feature
+
+Code:
+X = df[['City','Bedrooms','Age','NewColumn']]
+
+------------------------------------------------------------
+
+3. Use StandardScaler instead of MinMaxScaler
+
+Code:
+from sklearn.preprocessing import StandardScaler
+
+------------------------------------------------------------
+
+4. Predict single value
+
+Code:
+model.predict([[1,3,10]])
+
+------------------------------------------------------------
+
+5. Display coefficients
+
+Code:
+print(model.coef_)
+
+------------------------------------------------------------
+
+6. Display intercept
+
+Code:
+print(model.intercept_)
+
+------------------------------------------------------------
+
+7. Check correlation
+
+Code:
+print(df.corr())
+
+------------------------------------------------------------
+
+8. Use another graph
+
+Code:
+plt.plot(y_test, predictions)
+
+------------------------------------------------------------
+
+9. Find accuracy manually
+
+Examiner may ask theoretical formula of R².
+
+------------------------------------------------------------
+
+10. Remove normalization
+
+Question:
+What happens without normalization?
+
+Answer:
+Features with large values may dominate model performance.
+
+------------------------------------------------------------
+WEAK POINTS IN YOUR CODE
+------------------------------------------------------------
+
+1. Not actual Boston Housing dataset
+
+Your code uses custom house dataset instead of actual Boston Housing dataset.
+
+If examiner asks:
+Why not actual Boston dataset?
+
+Answer:
+“Simplified dataset used for demonstration of Linear Regression workflow.”
+
+------------------------------------------------------------
+
+2. Very Small Dataset
+
+Only 20 rows are used.
+
+Real machine learning datasets are usually larger.
+
+------------------------------------------------------------
+
+3. Label Encoding Issue
+
+LabelEncoder creates numerical order:
+Delhi = 0
+Mumbai = 1
+Pune = 2
+
+But cities do not have actual numerical relationship.
+
+Better approach:
+One Hot Encoding
+
+If examiner asks:
+Is LabelEncoder ideal here?
+
+Correct Answer:
+“No. One Hot Encoding is better for nominal categorical variables.”

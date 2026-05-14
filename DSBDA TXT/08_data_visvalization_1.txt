@@ -1,0 +1,1390 @@
+# Step 1: Import Libraries
+import seaborn as sns
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# Step 2: Create Dataset
+data = {
+
+    'PassengerId':[1,2,3,4,5,
+                   6,7,8,9,10,
+                   11,12,13,14,15,
+                   16,17,18,19,20,
+                   21,22,23,24,25],
+
+    'Survived':[0,1,1,1,0,
+                0,0,1,1,1,
+                1,1,0,0,1,
+                0,1,0,1,0,
+                1,0,1,0,1],
+
+    'Pclass':[3,1,3,1,3,
+              3,1,3,3,2,
+              3,1,3,2,3,
+              2,1,3,2,3,
+              1,3,2,3,1],
+
+    'Sex':['male','female','female','female','male',
+           'male','male','male','female','female',
+           'female','female','male','male','female',
+           'male','female','male','female','male',
+           'male','male','female','male','female'],
+
+    'Age':[22,38,26,35,35,
+           30,54,2,27,14,
+           4,58,20,39,14,
+           31,25,20,29,16,
+           34,18,28,8,45],
+
+    'Fare':[7.25,71.28,7.92,53.10,8.05,
+            8.45,51.86,21.07,11.13,30.07,
+            16.70,26.55,8.05,31.27,7.85,
+            10.50,13.00,7.22,26.00,46.90,
+            13.00,8.05,35.50,21.07,90.00],
+}
+temp_df = pd.DataFrame(data)
+
+# Save as CSV file
+temp_df.to_csv("data.csv", index=False)
+
+print("data.csv file created successfully!")
+
+# STEP 3: LOAD DATA FROM CSV FILE
+
+
+df = pd.read_csv("data.csv")
+
+# Step 4: Display Dataset
+print("Titanic Dataset:\n")
+print(df)
+
+# Step 5: First 5 Rows
+print("\nFirst 5 Rows:\n")
+print(df.head())
+
+# Step 6: Shape
+print("\nShape:")
+print(df.shape)
+
+# Step 7: Missing Values
+print("\nMissing Values:\n")
+print(df.isnull().sum())
+
+# Step 8: Statistical Summary
+print("\nStatistical Summary:\n")
+print(df.describe())
+
+# Step 9: Survival Count
+sns.countplot(x='Survived', data=df)
+
+plt.title("Survival Count")
+plt.xlabel("Survived")
+plt.ylabel("Count")
+
+plt.show()
+
+# Step 10: Gender Wise Survival
+sns.countplot(x='Sex',
+              hue='Survived',
+              data=df)
+
+plt.title("Gender Wise Survival")
+plt.xlabel("Gender")
+plt.ylabel("Count")
+
+plt.show()
+
+# Step 11: Passenger Class Survival
+sns.countplot(x='Pclass',
+              hue='Survived',
+              data=df)
+
+plt.title("Passenger Class Survival")
+plt.xlabel("Passenger Class")
+plt.ylabel("Count")
+
+plt.show()
+
+# Step 12: Histogram of Fare
+plt.hist(df['Fare'].dropna(),
+         bins=10,
+         color='orange')
+
+plt.title("Fare Distribution")
+plt.xlabel("Fare")
+plt.ylabel("Frequency")
+
+plt.show()
+
+# Step 15: Correlation Matrix
+corr = df.corr(numeric_only=True)
+
+print("\nCorrelation Matrix:\n")
+print(corr)
+
+# Step 16: Heatmap
+sns.heatmap(corr,
+            annot=True,
+            cmap='coolwarm')
+
+plt.title("Correlation Heatmap")
+
+plt.show()
+
+# Step 17: Final Observations
+print("\nObservations:")
+print("1. Females survived more than males.")
+print("2. First class passengers had higher survival rate.")
+print("3. Fare distribution is right skewed.")
+print("4. Some outliers are present in Fare column.")
+
+
+
+
+
+----------------------------------------------------------------------
+
+
+
+############################__Explaination_##################################
+
+
+DSBDA Practical 8 : Data Visualization I
+
+Aim:
+To analyze Titanic dataset using Seaborn visualizations and study passenger survival patterns using Count Plots, Histogram, Heatmap, and Correlation Matrix.
+
+Also to analyze distribution of Fare column using Histogram.
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Data Visualization is graphical representation of data.
+
+Purpose:
+1. Understand patterns
+2. Detect trends
+3. Compare values
+4. Find relationships
+5. Detect outliers
+
+------------------------------------------------------------
+WHAT IS SEABORN?
+------------------------------------------------------------
+
+Seaborn is Python visualization library built on Matplotlib.
+
+Used for:
+1. Statistical graphics
+2. Attractive visualizations
+3. Easy plotting
+
+------------------------------------------------------------
+TITANIC DATASET
+------------------------------------------------------------
+
+Titanic dataset contains passenger information.
+
+Features:
+1. PassengerId
+2. Survived
+3. Pclass
+4. Sex
+5. Age
+6. Fare
+
+------------------------------------------------------------
+MEANING OF COLUMNS
+------------------------------------------------------------
+
+1. Survived
+0 -> Did not survive
+1 -> Survived
+
+------------------------------------------------------------
+
+2. Pclass
+Passenger class:
+1 -> First Class
+2 -> Second Class
+3 -> Third Class
+
+------------------------------------------------------------
+
+3. Fare
+Ticket price paid by passenger.
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import seaborn as sns
+
+Explanation:
+Imports Seaborn library.
+
+Used for:
+1. Statistical graphs
+2. Count plots
+3. Heatmaps
+
+------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+Explanation:
+Imports Matplotlib library.
+
+Used for:
+1. Graph plotting
+2. Histogram
+3. Visualization
+
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. CSV handling
+3. Data analysis
+
+------------------------------------------------------------
+STEP 2 : CREATE DATASET
+------------------------------------------------------------
+
+data = {
+
+Explanation:
+Creates dictionary dataset.
+
+Each key:
+Represents column name.
+
+Each list:
+Represents values of that column.
+
+------------------------------------------------------------
+
+'PassengerId':[1,2,3...]
+
+Explanation:
+Stores passenger IDs.
+
+Unique identifier for passengers.
+
+------------------------------------------------------------
+
+'Survived':[0,1,1...]
+
+Explanation:
+Stores survival status.
+
+0 -> Not Survived
+1 -> Survived
+
+Target column for analysis.
+
+------------------------------------------------------------
+
+'Pclass':[3,1,3...]
+
+Explanation:
+Stores passenger class.
+
+Classes:
+1. First Class
+2. Second Class
+3. Third Class
+
+------------------------------------------------------------
+
+'Sex':['male','female'...]
+
+Explanation:
+Stores gender values.
+
+Categorical variable.
+
+------------------------------------------------------------
+
+'Age':[22,38,26...]
+
+Explanation:
+Stores passenger ages.
+
+Numerical variable.
+
+------------------------------------------------------------
+
+'Fare':[7.25,71.28...]
+
+Explanation:
+Stores ticket fare values.
+
+Numerical variable.
+
+------------------------------------------------------------
+
+}
+
+Explanation:
+Ends dictionary creation.
+
+------------------------------------------------------------
+STEP 3 : CONVERT INTO DATAFRAME
+------------------------------------------------------------
+
+temp_df = pd.DataFrame(data)
+
+Explanation:
+Converts dictionary into DataFrame.
+
+DataFrame:
+Two-dimensional tabular structure.
+
+------------------------------------------------------------
+STEP 4 : SAVE CSV FILE
+------------------------------------------------------------
+
+temp_df.to_csv("data.csv", index=False)
+
+Explanation:
+Saves dataset into CSV file.
+
+index=False prevents saving extra index column.
+
+------------------------------------------------------------
+
+print("data.csv file created successfully!")
+
+Explanation:
+Displays success message.
+
+------------------------------------------------------------
+STEP 5 : LOAD DATASET
+------------------------------------------------------------
+
+df = pd.read_csv("data.csv")
+
+Explanation:
+Reads CSV file into DataFrame.
+
+------------------------------------------------------------
+STEP 6 : DISPLAY DATASET
+------------------------------------------------------------
+
+print("Titanic Dataset:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df)
+
+Explanation:
+Displays complete dataset.
+
+------------------------------------------------------------
+STEP 7 : DISPLAY FIRST 5 ROWS
+------------------------------------------------------------
+
+print("\nFirst 5 Rows:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.head())
+
+Explanation:
+Displays first 5 rows.
+
+Useful for understanding dataset structure.
+
+------------------------------------------------------------
+STEP 8 : CHECK SHAPE
+------------------------------------------------------------
+
+print("\nShape:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.shape)
+
+Explanation:
+Displays dimensions of dataset.
+
+Format:
+(rows, columns)
+
+Example:
+(25,6)
+
+Means:
+25 rows and 6 columns.
+
+------------------------------------------------------------
+STEP 9 : CHECK MISSING VALUES
+------------------------------------------------------------
+
+print("\nMissing Values:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.isnull().sum())
+
+Explanation:
+
+isnull():
+Finds missing values.
+
+sum():
+Counts missing values.
+
+Purpose:
+Missing values affect analysis.
+
+------------------------------------------------------------
+STEP 10 : STATISTICAL SUMMARY
+------------------------------------------------------------
+
+print("\nStatistical Summary:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(df.describe())
+
+Explanation:
+Displays statistical summary.
+
+Includes:
+1. mean
+2. standard deviation
+3. minimum
+4. maximum
+5. quartiles
+
+------------------------------------------------------------
+STEP 11 : SURVIVAL COUNT PLOT
+------------------------------------------------------------
+
+sns.countplot(x='Survived', data=df)
+
+Explanation:
+Creates count plot for survival status.
+
+X-axis:
+Survived values
+
+Y-axis:
+Count of passengers
+
+Purpose:
+To compare survived vs non-survived passengers.
+
+------------------------------------------------------------
+
+plt.title("Survival Count")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Survived")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Count")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays graph.
+
+------------------------------------------------------------
+GRAPH EXPLANATION : SURVIVAL COUNT
+------------------------------------------------------------
+
+This graph shows:
+1. Number of survived passengers
+2. Number of non-survived passengers
+
+If bar of 1 is larger:
+More passengers survived.
+
+If bar of 0 is larger:
+More passengers died.
+
+------------------------------------------------------------
+STEP 12 : GENDER WISE SURVIVAL
+------------------------------------------------------------
+
+sns.countplot(x='Sex',
+              hue='Survived',
+              data=df)
+
+Explanation:
+
+x='Sex'
+Displays gender on X-axis.
+
+hue='Survived'
+Uses different colors for survival status.
+
+Purpose:
+To compare male and female survival.
+
+------------------------------------------------------------
+
+plt.title("Gender Wise Survival")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Gender")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Count")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays graph.
+
+------------------------------------------------------------
+GRAPH EXPLANATION : GENDER WISE SURVIVAL
+------------------------------------------------------------
+
+This graph compares:
+1. Male survival
+2. Female survival
+
+Observation:
+Females survived more than males.
+
+Reason:
+Women and children were prioritized during rescue.
+
+------------------------------------------------------------
+STEP 13 : PASSENGER CLASS SURVIVAL
+------------------------------------------------------------
+
+sns.countplot(x='Pclass',
+              hue='Survived',
+              data=df)
+
+Explanation:
+
+x='Pclass'
+Displays passenger class on X-axis.
+
+hue='Survived'
+Uses different colors for survival status.
+
+Purpose:
+To analyze survival according to passenger class.
+
+------------------------------------------------------------
+
+plt.title("Passenger Class Survival")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Passenger Class")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Count")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays graph.
+
+------------------------------------------------------------
+GRAPH EXPLANATION : PASSENGER CLASS SURVIVAL
+------------------------------------------------------------
+
+Shows relationship between:
+1. Passenger class
+2. Survival
+
+Observation:
+First-class passengers survived more.
+
+Reason:
+Higher-class passengers received better rescue access.
+
+------------------------------------------------------------
+STEP 14 : HISTOGRAM OF FARE
+------------------------------------------------------------
+
+plt.hist(df['Fare'].dropna(),
+         bins=10,
+         color='orange')
+
+Explanation:
+
+df['Fare']
+Uses Fare column.
+
+dropna()
+Removes missing values.
+
+bins=10
+Divides data into 10 groups.
+
+color='orange'
+Sets histogram color.
+
+Purpose:
+To analyze fare distribution.
+
+------------------------------------------------------------
+
+plt.title("Fare Distribution")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.xlabel("Fare")
+
+Explanation:
+Adds X-axis label.
+
+------------------------------------------------------------
+
+plt.ylabel("Frequency")
+
+Explanation:
+Adds Y-axis label.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays histogram.
+
+------------------------------------------------------------
+GRAPH EXPLANATION : HISTOGRAM
+------------------------------------------------------------
+
+Histogram shows distribution of Fare values.
+
+X-axis:
+Fare
+
+Y-axis:
+Frequency
+
+Observation:
+Most passengers paid lower fares.
+
+Few passengers paid very high fares.
+
+This creates:
+Right-skewed distribution.
+
+------------------------------------------------------------
+WHAT IS RIGHT SKEWED DISTRIBUTION?
+------------------------------------------------------------
+
+Most values concentrated on left side with long tail on right side.
+
+High fare values create long tail.
+
+------------------------------------------------------------
+STEP 15 : CORRELATION MATRIX
+------------------------------------------------------------
+
+corr = df.corr(numeric_only=True)
+
+Explanation:
+
+corr()
+Calculates correlation between numerical columns.
+
+numeric_only=True
+Uses only numerical columns.
+
+Correlation range:
+-1 to +1
+
+------------------------------------------------------------
+
+print("\nCorrelation Matrix:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(corr)
+
+Explanation:
+Displays correlation matrix.
+
+------------------------------------------------------------
+CORRELATION MEANING
+------------------------------------------------------------
+
++1
+Strong positive relationship
+
+------------------------------------------------------------
+
+-1
+Strong negative relationship
+
+------------------------------------------------------------
+
+0
+No relationship
+
+------------------------------------------------------------
+STEP 16 : HEATMAP
+------------------------------------------------------------
+
+sns.heatmap(corr,
+            annot=True,
+            cmap='coolwarm')
+
+Explanation:
+
+annot=True
+Displays values inside boxes.
+
+cmap='coolwarm'
+Applies color theme.
+
+Purpose:
+Visual representation of correlation matrix.
+
+------------------------------------------------------------
+
+plt.title("Correlation Heatmap")
+
+Explanation:
+Adds graph title.
+
+------------------------------------------------------------
+
+plt.show()
+
+Explanation:
+Displays heatmap.
+
+------------------------------------------------------------
+GRAPH EXPLANATION : HEATMAP
+------------------------------------------------------------
+
+Heatmap visually shows correlation values.
+
+Dark colors:
+Strong relationships
+
+Light colors:
+Weak relationships
+
+Positive correlation:
+As one variable increases, another also increases.
+
+Negative correlation:
+As one variable increases, another decreases.
+
+------------------------------------------------------------
+STEP 17 : FINAL OBSERVATIONS
+------------------------------------------------------------
+
+print("\nObservations:")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print("1. Females survived more than males.")
+
+Explanation:
+Displays observation from gender survival graph.
+
+------------------------------------------------------------
+
+print("2. First class passengers had higher survival rate.")
+
+Explanation:
+Displays observation from passenger class graph.
+
+------------------------------------------------------------
+
+print("3. Fare distribution is right skewed.")
+
+Explanation:
+Displays observation from histogram.
+
+------------------------------------------------------------
+
+print("4. Some outliers are present in Fare column.")
+
+Explanation:
+Displays observation about unusually high fare values.
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Histogram
+Graph showing frequency distribution of numerical data.
+
+------------------------------------------------------------
+
+2. Count Plot
+Graph showing counts of categorical values.
+
+------------------------------------------------------------
+
+3. Heatmap
+Color-based graphical representation of matrix values.
+
+------------------------------------------------------------
+
+4. Correlation
+Measures relationship between variables.
+
+------------------------------------------------------------
+
+5. Right Skewed Distribution
+Most values on left side with long tail on right side.
+
+------------------------------------------------------------
+
+6. Outlier
+Unusually high or low value compared to other values.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Data Visualization?
+Answer:
+Graphical representation of data.
+
+------------------------------------------------------------
+
+Q2. What is Seaborn?
+Answer:
+Python library for statistical visualization.
+
+------------------------------------------------------------
+
+Q3. What is Histogram?
+Answer:
+Graph showing frequency distribution of numerical data.
+
+------------------------------------------------------------
+
+Q4. What is Count Plot?
+Answer:
+Graph showing count of categorical values.
+
+------------------------------------------------------------
+
+Q5. What is Heatmap?
+Answer:
+Color-based representation of matrix values.
+
+------------------------------------------------------------
+
+Q6. What is Correlation?
+Answer:
+Relationship between variables.
+
+------------------------------------------------------------
+
+Q7. Correlation range?
+Answer:
+-1 to +1
+
+------------------------------------------------------------
+
+Q8. What does positive correlation mean?
+Answer:
+Both variables increase together.
+
+------------------------------------------------------------
+
+Q9. What does negative correlation mean?
+Answer:
+One variable increases while other decreases.
+
+------------------------------------------------------------
+
+Q10. What is right skewed distribution?
+Answer:
+Most values concentrated on left side with long tail on right.
+
+------------------------------------------------------------
+
+Q11. What are outliers?
+Answer:
+Unusually high or low values.
+
+------------------------------------------------------------
+
+Q12. Why use dropna()?
+Answer:
+To remove missing values.
+
+------------------------------------------------------------
+
+Q13. What are bins in histogram?
+Answer:
+Intervals/groups in histogram.
+
+------------------------------------------------------------
+
+Q14. Why use hue in Seaborn?
+Answer:
+To separate data using colors.
+
+------------------------------------------------------------
+
+Q15. What is Titanic dataset?
+Answer:
+Dataset containing passenger information of Titanic ship.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Change histogram bins
+
+Code:
+bins=5
+
+------------------------------------------------------------
+
+2. Change histogram color
+
+Code:
+color='green'
+
+------------------------------------------------------------
+
+3. Add Age histogram
+
+Code:
+plt.hist(df['Age'])
+
+------------------------------------------------------------
+
+4. Use boxplot
+
+Code:
+sns.boxplot(x=df['Fare'])
+
+------------------------------------------------------------
+
+5. Use pie chart
+
+Code:
+df['Survived'].value_counts().plot.pie()
+
+------------------------------------------------------------
+
+6. Use scatter plot
+
+Code:
+plt.scatter(df['Age'], df['Fare'])
+
+------------------------------------------------------------
+
+7. Display only females
+
+Code:
+print(df[df['Sex']=='female'])
+
+------------------------------------------------------------
+
+8. Find average fare
+
+Code:
+print(df['Fare'].mean())
+
+------------------------------------------------------------
+
+9. Display correlation only
+
+Code:
+print(df.corr(numeric_only=True))
+
+------------------------------------------------------------
+
+10. Change heatmap color theme
+
+Code:
+cmap='Blues'
+
+------------------------------------------------------------
+WEAK POINTS IN YOUR CODE
+------------------------------------------------------------
+
+1. Not Actual Titanic Dataset
+
+You created custom Titanic dataset manually.
+
+Actual Titanic dataset contains 891 rows.
+
+If examiner asks:
+Why not actual Titanic dataset?
+
+Answer:
+“Simplified dataset used for demonstration purpose.”
+
+------------------------------------------------------------
+
+2. Small Dataset
+
+Only 25 rows used.
+
+Visualization patterns may not fully represent real Titanic data.
+
+------------------------------------------------------------
+
+3. Limited Features
+
+Original Titanic dataset contains more columns:
+1. Embarked
+2. Cabin
+3. SibSp
+4. Parch
+
+Your dataset contains limited features only.
+
+
+
+
+
+
+------
+
+
+CORRELATION HEATMAP EXPLANATION — TITANIC DATASET
+
+This is a Correlation Heatmap from Titanic dataset.
+
+It shows relationship between numerical columns.
+
+Columns used:
+1. PassengerId
+2. Survived
+3. Pclass
+4. Age
+5. Fare
+
+------------------------------------------------------------
+WHAT IS CORRELATION?
+------------------------------------------------------------
+
+Correlation measures relationship between two variables.
+
+Range:
+-1 to +1
+
+Meaning:
+
++1
+Strong positive relation
+
+-1
+Strong negative relation
+
+0
+No relation
+
+------------------------------------------------------------
+HEATMAP COLOR MEANING
+------------------------------------------------------------
+
+Red Color:
+Positive correlation
+
+If one value increases,
+other also increases.
+
+------------------------------------------------------------
+
+Blue Color:
+Negative correlation
+
+If one value increases,
+other decreases.
+
+------------------------------------------------------------
+
+Dark Color:
+Strong relationship
+
+------------------------------------------------------------
+
+Light Color:
+Weak relationship
+
+------------------------------------------------------------
+IMPORTANT RULE
+------------------------------------------------------------
+
+Diagonal values are always:
+1
+
+Reason:
+Every column is perfectly correlated with itself.
+
+Examples:
+1. Age with Age
+2. Fare with Fare
+
+------------------------------------------------------------
+1. SURVIVED vs PCLASS = -0.41
+------------------------------------------------------------
+
+Survived ↔ Pclass = -0.41
+
+Negative correlation.
+
+Meaning:
+As Pclass number increases,
+survival decreases.
+
+Remember:
+1 = First Class
+3 = Third Class
+
+So:
+Third class passengers survived less.
+
+First class passengers survived more.
+
+This matches Titanic history.
+
+------------------------------------------------------------
+2. PCLASS vs AGE = -0.71
+------------------------------------------------------------
+
+Pclass ↔ Age = -0.71
+
+Strong negative correlation.
+
+Meaning:
+Higher class number passengers were generally younger.
+
+Or:
+Older passengers were more common in higher classes.
+
+This is relatively strong relationship because:
+-0.71 is close to -1.
+
+------------------------------------------------------------
+3. PCLASS vs FARE = -0.62
+------------------------------------------------------------
+
+Pclass ↔ Fare = -0.62
+
+Strong negative correlation.
+
+Meaning:
+As class number increases,
+fare decreases.
+
+Remember:
+1. First class passengers paid higher fare.
+2. Third class passengers paid lower fare.
+
+So this relationship makes sense.
+
+------------------------------------------------------------
+4. AGE vs FARE = 0.44
+------------------------------------------------------------
+
+Age ↔ Fare = 0.44
+
+Moderate positive correlation.
+
+Meaning:
+Older passengers tended to pay slightly higher fare.
+
+Not very strong,
+but noticeable relationship exists.
+
+------------------------------------------------------------
+5. SURVIVED vs FARE = 0.26
+------------------------------------------------------------
+
+Survived ↔ Fare = 0.26
+
+Weak positive correlation.
+
+Meaning:
+Passengers paying higher fare had slightly better survival chance.
+
+Reason:
+Higher fare usually means higher class.
+
+Higher class passengers got better rescue access.
+
+------------------------------------------------------------
+6. SURVIVED vs AGE = 0.016
+------------------------------------------------------------
+
+Survived ↔ Age = 0.016
+
+Very close to zero.
+
+Meaning:
+Almost no relationship between age and survival in this dataset.
+
+------------------------------------------------------------
+7. PASSENGERID CORRELATIONS
+------------------------------------------------------------
+
+Most PassengerId correlations are near zero.
+
+Example:
+PassengerId ↔ Fare = 0.085
+
+Meaning:
+PassengerId has almost no useful relation.
+
+Reason:
+PassengerId is just identifier number.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is heatmap?
+Answer:
+Heatmap is color-based graphical representation of matrix values.
+
+------------------------------------------------------------
+
+Q2. What is correlation?
+Answer:
+Correlation measures relationship between variables.
+
+------------------------------------------------------------
+
+Q3. Correlation range?
+Answer:
+-1 to +1
+
+------------------------------------------------------------
+
+Q4. Meaning of +1 correlation?
+Answer:
+Strong positive relationship.
+
+------------------------------------------------------------
+
+Q5. Meaning of -1 correlation?
+Answer:
+Strong negative relationship.
+
+------------------------------------------------------------
+
+Q6. Why diagonal values always 1?
+Answer:
+Because every variable is perfectly correlated with itself.
+
+------------------------------------------------------------
+
+Q7. Which relation is strongest here?
+Answer:
+Pclass ↔ Age = -0.71
+
+Strongest negative relationship.
+
+------------------------------------------------------------
+
+Q8. Why Fare and Pclass negatively correlated?
+Answer:
+Higher class passengers paid higher fares.
+
+------------------------------------------------------------
+
+Q9. Why Survived and Fare positively correlated?
+Answer:
+Passengers paying higher fare had better survival chances.
+
+------------------------------------------------------------
+
+Q10. Which column is least useful?
+Answer:
+PassengerId
+
+Because it is only identifier column.
+
+------------------------------------------------------------
+IMPORTANT WEAKNESS
+------------------------------------------------------------
+
+This heatmap uses very small custom dataset.
+
+So:
+Correlation values may not exactly match real Titanic dataset.
+
+If examiner asks:
+“Will real Titanic dataset give same values?”
+
+Correct Answer:
+“Not exactly, because this is simplified custom dataset with fewer rows.”

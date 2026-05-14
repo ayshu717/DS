@@ -1,0 +1,1054 @@
+import java.io.IOException;
+import java.util.StringTokenizer;
+
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.Mapper;
+import org.apache.hadoop.mapreduce.Reducer;
+
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordCount {
+
+    public static class WCMapper
+            extends Mapper<Object, Text, Text, IntWritable> {
+
+        private final static IntWritable one =
+                new IntWritable(1);
+
+        private Text word = new Text();
+
+        public void map(Object key, Text value,
+                        Context context)
+                throws IOException, InterruptedException {
+
+            StringTokenizer itr =
+                    new StringTokenizer(value.toString());
+
+            while (itr.hasMoreTokens()) {
+
+                word.set(itr.nextToken());
+
+                context.write(word, one);
+            }
+        }
+    }
+
+    public static class WCReducer
+            extends Reducer<Text, IntWritable,
+                            Text, IntWritable> {
+
+        public void reduce(Text key,
+                           Iterable<IntWritable> values,
+                           Context context)
+                throws IOException, InterruptedException {
+
+            int sum = 0;
+
+            for (IntWritable val : values) {
+
+                sum += val.get();
+            }
+
+            context.write(key,
+                    new IntWritable(sum));
+        }
+    }
+
+    public static void main(String[] args)
+            throws Exception {
+
+        Configuration conf =
+                new Configuration();
+
+        Job job = Job.getInstance(conf,
+                "Word Count");
+
+        job.setJarByClass(WordCount.class);
+
+        job.setMapperClass(WCMapper.class);
+
+        job.setReducerClass(WCReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+
+        job.setOutputValueClass(IntWritable.class);
+
+        FileInputFormat.addInputPath(job,
+                new Path(args[0]));
+
+        FileOutputFormat.setOutputPath(job,
+                new Path(args[1]));
+
+        System.exit(
+                job.waitForCompletion(true)
+                ? 0 : 1);
+    }
+}
+
+
+/*
+===================== EXPLANATION =====================
+
+PR 11 : Hadoop MapReduce WordCount Program
+
+Aim:
+To count the occurrences of each word in a text file using Hadoop MapReduce framework.
+
+------------------------------------------------------------
+WHAT IS HADOOP?
+------------------------------------------------------------
+
+Hadoop is a framework used for distributed storage and processing of big data.
+
+Main Components:
+1. HDFS -> Storage
+2. MapReduce -> Processing
+
+------------------------------------------------------------
+WHAT IS MAPREDUCE?
+------------------------------------------------------------
+
+MapReduce is a programming model used for processing large datasets in parallel.
+
+It has mainly two phases:
+1. Mapper Phase
+2. Reducer Phase
+
+Flow:
+Input File
+   ↓
+Mapper
+   ↓
+Intermediate Key-Value Pairs
+   ↓
+Shuffle and Sort
+   ↓
+Reducer
+   ↓
+Final Output
+
+------------------------------------------------------------
+IMPORT STATEMENTS
+------------------------------------------------------------
+
+import java.io.IOException;
+
+Explanation:
+IOException handles input and output exceptions.
+
+------------------------------------------------------------
+
+import java.util.StringTokenizer;
+
+Explanation:
+StringTokenizer is used to split a sentence into individual words.
+
+Example:
+"Hello Hadoop World"
+
+After tokenization:
+Hello
+Hadoop
+World
+
+------------------------------------------------------------
+
+import org.apache.hadoop.conf.Configuration;
+
+Explanation:
+Configuration class stores Hadoop configuration settings.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.fs.Path;
+
+Explanation:
+Path class represents file path for input and output files in Hadoop.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+
+Explanation:
+Hadoop uses special datatypes instead of normal Java datatypes.
+
+IntWritable -> Hadoop integer datatype
+Text -> Hadoop string datatype
+
+Reason:
+Hadoop works with distributed serialized data, so writable datatypes are used.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.mapreduce.Job;
+
+Explanation:
+Job class creates and manages Hadoop MapReduce job.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.mapreduce.Mapper;
+
+Explanation:
+Mapper class processes input data and generates intermediate key-value pairs.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.mapreduce.Reducer;
+
+Explanation:
+Reducer class aggregates mapper output and produces final result.
+
+------------------------------------------------------------
+
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+Explanation:
+FileInputFormat -> Reads input file
+FileOutputFormat -> Writes output file
+
+------------------------------------------------------------
+MAIN CLASS
+------------------------------------------------------------
+
+public class WordCount {
+
+Explanation:
+Creates main class named WordCount.
+
+------------------------------------------------------------
+MAPPER CLASS
+------------------------------------------------------------
+
+public static class WCMapper
+        extends Mapper<Object, Text, Text, IntWritable>
+
+Explanation:
+Creates Mapper class.
+
+Mapper syntax:
+Mapper<Input Key,
+       Input Value,
+       Output Key,
+       Output Value>
+
+Here:
+Input Key -> Object
+Input Value -> Text
+Output Key -> Text
+Output Value -> IntWritable
+
+------------------------------------------------------------
+
+private final static IntWritable one =
+        new IntWritable(1);
+
+Explanation:
+Creates constant integer value 1.
+
+Every word occurrence is initially mapped as:
+(word,1)
+
+Example:
+hello -> 1
+
+------------------------------------------------------------
+
+private Text word = new Text();
+
+Explanation:
+Creates Text object named word.
+Used to store words temporarily.
+
+------------------------------------------------------------
+MAP FUNCTION
+------------------------------------------------------------
+
+public void map(Object key, Text value,
+                Context context)
+
+Explanation:
+map() function processes one line at a time from input file.
+
+Parameters:
+key -> Line number
+value -> Actual line text
+context -> Used to write mapper output
+
+------------------------------------------------------------
+
+StringTokenizer itr =
+        new StringTokenizer(value.toString());
+
+Explanation:
+Converts line into string and splits line into words.
+
+Example:
+Input line:
+"I love Hadoop"
+
+After tokenization:
+I
+love
+Hadoop
+
+------------------------------------------------------------
+
+while (itr.hasMoreTokens())
+
+Explanation:
+Loop runs until all words in line are processed.
+
+------------------------------------------------------------
+
+word.set(itr.nextToken());
+
+Explanation:
+Gets next word from tokenizer and stores it in word variable.
+
+Example:
+If sentence is:
+"hello world"
+
+First iteration:
+word = hello
+
+Second iteration:
+word = world
+
+------------------------------------------------------------
+
+context.write(word, one);
+
+Explanation:
+Writes mapper output in key-value format.
+
+Format:
+(word,1)
+
+Example:
+Input:
+"hello world hello"
+
+Mapper Output:
+hello 1
+world 1
+hello 1
+
+------------------------------------------------------------
+REDUCER CLASS
+------------------------------------------------------------
+
+public static class WCReducer
+        extends Reducer<Text, IntWritable,
+                        Text, IntWritable>
+
+Explanation:
+Creates Reducer class.
+
+Reducer receives:
+(word,[1,1,1...])
+
+And calculates total count.
+
+------------------------------------------------------------
+REDUCE FUNCTION
+------------------------------------------------------------
+
+public void reduce(Text key,
+                   Iterable<IntWritable> values,
+                   Context context)
+
+Explanation:
+reduce() function processes grouped mapper output.
+
+Parameters:
+key -> Word
+values -> List of counts
+context -> Writes reducer output
+
+Example:
+hello -> [1,1,1]
+
+------------------------------------------------------------
+
+int sum = 0;
+
+Explanation:
+Creates variable sum to store total count.
+
+------------------------------------------------------------
+
+for (IntWritable val : values)
+
+Explanation:
+Loops through all values associated with one word.
+
+Example:
+hello -> [1,1,1]
+
+Loop runs 3 times.
+
+------------------------------------------------------------
+
+sum += val.get();
+
+Explanation:
+Adds count values one by one.
+
+Example:
+Initial sum = 0
+
+Iteration 1:
+sum = 1
+
+Iteration 2:
+sum = 2
+
+Iteration 3:
+sum = 3
+
+------------------------------------------------------------
+
+context.write(key,
+        new IntWritable(sum));
+
+Explanation:
+Writes final reducer output.
+
+Format:
+(word,total_count)
+
+Example:
+hello 3
+world 1
+
+------------------------------------------------------------
+MAIN METHOD
+------------------------------------------------------------
+
+public static void main(String[] args)
+        throws Exception
+
+Explanation:
+Program execution starts from main method.
+
+args[] stores command line arguments.
+
+args[0] -> Input path
+args[1] -> Output path
+
+------------------------------------------------------------
+
+Configuration conf =
+        new Configuration();
+
+Explanation:
+Creates Hadoop configuration object.
+
+------------------------------------------------------------
+
+Job job = Job.getInstance(conf,
+        "Word Count");
+
+Explanation:
+Creates Hadoop job named "Word Count".
+
+------------------------------------------------------------
+
+job.setJarByClass(WordCount.class);
+
+Explanation:
+Sets driver class for Hadoop job.
+
+------------------------------------------------------------
+
+job.setMapperClass(WCMapper.class);
+
+Explanation:
+Assigns Mapper class to Hadoop job.
+
+------------------------------------------------------------
+
+job.setReducerClass(WCReducer.class);
+
+Explanation:
+Assigns Reducer class to Hadoop job.
+
+------------------------------------------------------------
+
+job.setOutputKeyClass(Text.class);
+
+Explanation:
+Sets output key datatype as Text.
+
+------------------------------------------------------------
+
+job.setOutputValueClass(IntWritable.class);
+
+Explanation:
+Sets output value datatype as IntWritable.
+
+------------------------------------------------------------
+
+FileInputFormat.addInputPath(job,
+        new Path(args[0]));
+
+Explanation:
+Reads input file path from command line argument.
+
+Example:
+args[0] = /input
+
+------------------------------------------------------------
+
+FileOutputFormat.setOutputPath(job,
+        new Path(args[1]));
+
+Explanation:
+Sets output folder path.
+
+Example:
+args[1] = /output
+
+------------------------------------------------------------
+
+System.exit(
+        job.waitForCompletion(true)
+        ? 0 : 1);
+
+Explanation:
+Runs Hadoop job.
+
+waitForCompletion(true)
+waits until job execution completes.
+
+If job successful:
+returns 0
+
+If job fails:
+returns 1
+
+------------------------------------------------------------
+WORKING OF WORDCOUNT
+------------------------------------------------------------
+
+Example Input:
+hello world hello hadoop
+
+------------------------------------------------------------
+
+STEP 1 : MAPPER OUTPUT
+
+hello 1
+world 1
+hello 1
+hadoop 1
+
+------------------------------------------------------------
+
+STEP 2 : SHUFFLE AND SORT
+
+hello [1,1]
+world [1]
+hadoop [1]
+
+Explanation:
+Hadoop automatically groups same keys together.
+
+------------------------------------------------------------
+
+STEP 3 : REDUCER OUTPUT
+
+hello 2
+world 1
+hadoop 1
+
+------------------------------------------------------------
+HOW TO RUN ON UBUNTU
+------------------------------------------------------------
+
+STEP 1 : Create Input File
+
+Command:
+nano input.txt
+
+Write:
+hello world hello hadoop
+
+Save:
+CTRL + X
+Y
+ENTER
+
+------------------------------------------------------------
+
+STEP 2 : Compile Java File
+
+Command:
+javac -classpath $(hadoop classpath) -d . WordCount.java
+
+Explanation:
+Compiles Java Hadoop program.
+
+------------------------------------------------------------
+
+STEP 3 : Create JAR File
+
+Command:
+jar -cvf wordcount.jar *
+
+Explanation:
+Creates executable jar file.
+
+------------------------------------------------------------
+
+STEP 4 : Create Input Directory in HDFS
+
+Command:
+hdfs dfs -mkdir /input
+
+------------------------------------------------------------
+
+STEP 5 : Upload File to HDFS
+
+Command:
+hdfs dfs -put input.txt /input
+
+------------------------------------------------------------
+
+STEP 6 : Run Hadoop Program
+
+Command:
+hadoop jar wordcount.jar WordCount /input /output
+
+Explanation:
+Runs WordCount MapReduce job.
+
+------------------------------------------------------------
+
+STEP 7 : View Output
+
+Command:
+hdfs dfs -cat /output/part-r-00000
+
+Expected Output:
+hadoop 1
+hello 2
+world 1
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Hadoop?
+Answer:
+Hadoop is a framework used for distributed storage and processing of big data.
+
+------------------------------------------------------------
+
+Q2. What is MapReduce?
+Answer:
+MapReduce is a programming model used for parallel data processing.
+
+------------------------------------------------------------
+
+Q3. What is Mapper?
+Answer:
+Mapper processes input data and generates intermediate key-value pairs.
+
+------------------------------------------------------------
+
+Q4. What is Reducer?
+Answer:
+Reducer aggregates mapper output and generates final result.
+
+------------------------------------------------------------
+
+Q5. What is key-value pair?
+Answer:
+Data representation format used in Hadoop.
+
+Example:
+hello 1
+
+------------------------------------------------------------
+
+Q6. Why IntWritable used instead of int?
+Answer:
+Because Hadoop requires writable serializable datatypes.
+
+------------------------------------------------------------
+
+Q7. What does StringTokenizer do?
+Answer:
+It splits sentence into individual words.
+
+------------------------------------------------------------
+
+Q8. What is shuffle and sort?
+Answer:
+Phase where Hadoop groups same keys together before reducer execution.
+
+------------------------------------------------------------
+
+Q9. What is HDFS?
+Answer:
+Hadoop Distributed File System.
+
+------------------------------------------------------------
+
+Q10. Why reducer is needed?
+Answer:
+Reducer combines mapper results and calculates final count.
+
+------------------------------------------------------------
+
+Q11. What does context.write() do?
+Answer:
+Writes output in key-value format.
+
+------------------------------------------------------------
+
+Q12. What is purpose of map() function?
+Answer:
+Processes input and generates intermediate output.
+
+------------------------------------------------------------
+
+Q13. What is purpose of reduce() function?
+Answer:
+Aggregates values of same key.
+
+------------------------------------------------------------
+
+Q14. Why Hadoop uses distributed processing?
+Answer:
+To process very large datasets efficiently.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Convert all words to lowercase
+
+Change:
+word.set(itr.nextToken().toLowerCase());
+
+------------------------------------------------------------
+
+2. Remove punctuation symbols
+
+------------------------------------------------------------
+
+3. Count characters instead of words
+
+------------------------------------------------------------
+
+4. Add Combiner
+
+Code:
+job.setCombinerClass(WCReducer.class);
+
+------------------------------------------------------------
+
+5. Ignore special symbols
+
+------------------------------------------------------------
+
+6. Ignore duplicate spaces
+
+------------------------------------------------------------
+IMPORTANT POINTS TO SAY IN VIVA
+------------------------------------------------------------
+
+1. Mapper generates intermediate key-value pairs.
+2. Reducer aggregates mapper output.
+3. Hadoop automatically performs shuffle and sort.
+4. WordCount is basic MapReduce application.
+5. HDFS stores large distributed data.
+6. Writable datatypes are used in Hadoop.
+7. MapReduce supports parallel processing.
+
+===================== FLOW =====================
+
+Input File
+     ↓
+Mapper
+     ↓
+Key-Value Pairs
+     ↓
+Shuffle & Sort
+     ↓
+Reducer
+     ↓
+Final Output
+
+=================================================
+*/
+6. IF HADOOP IS NOT INSTALLED IN LINUX LAB PC
+=============================================
+
+STEP 1: OPEN TERMINAL
+---------------------
+
+Shortcut:
+Ctrl + Alt + T
+
+==============================================================
+
+STEP 2: INSTALL JAVA
+--------------------
+
+Run:
+
+sudo apt update
+
+sudo apt install openjdk-8-jdk -y
+
+==============================================================
+
+STEP 3: CHECK JAVA INSTALLATION
+-------------------------------
+
+Run:
+
+java -version
+
+If version appears:
+Java installed successfully.
+
+==============================================================
+
+STEP 4: DOWNLOAD HADOOP
+-----------------------
+
+Run:
+
+wget https://downloads.apache.org/hadoop/common/hadoop-3.3.6/hadoop-3.3.6.tar.gz
+
+==============================================================
+
+STEP 5: EXTRACT HADOOP
+----------------------
+
+Run:
+
+tar -xvzf hadoop-3.3.6.tar.gz
+
+==============================================================
+
+STEP 6: RENAME HADOOP FOLDER
+----------------------------
+
+Run:
+
+mv hadoop-3.3.6 hadoop
+
+==============================================================
+
+STEP 7: SET ENVIRONMENT VARIABLES
+---------------------------------
+
+Open bashrc file:
+
+nano ~/.bashrc
+=========================================================
+
+STEP 8: ADD THESE LINES AT BOTTOM
+---------------------------------
+
+export HADOOP_HOME=~/hadoop
+export PATH=$PATH:$HADOOP_HOME/bin
+export PATH=$PATH:$HADOOP_HOME/sbin
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+
+
+
+
+################################################
+
+
+PR 11 : Hadoop MapReduce WordCount
+
+Aim:
+To count the occurrences of each word in a text file using Hadoop MapReduce framework.
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Hadoop is a framework used for distributed storage and processing of big data.
+
+MapReduce is a programming model used for parallel data processing.
+
+MapReduce mainly consists of two phases:
+1. Mapper
+2. Reducer
+
+Mapper processes input data and generates intermediate key-value pairs.
+
+Reducer aggregates mapper output and generates final result.
+
+------------------------------------------------------------
+ALGORITHM
+------------------------------------------------------------
+
+1. Read input text file.
+2. Split sentence into words.
+3. Mapper emits (word,1).
+4. Shuffle and sort groups same words.
+5. Reducer adds counts of same words.
+6. Display final word count.
+
+------------------------------------------------------------
+WORKING
+------------------------------------------------------------
+
+Input:
+hello world hello hadoop
+
+Mapper Output:
+hello 1
+world 1
+hello 1
+hadoop 1
+
+Shuffle and Sort:
+hello [1,1]
+world [1]
+hadoop [1]
+
+Reducer Output:
+hello 2
+world 1
+hadoop 1
+
+------------------------------------------------------------
+EXPLANATION OF CODE
+------------------------------------------------------------
+
+StringTokenizer:
+Used to split sentence into individual words.
+
+WCMapper:
+Mapper class that processes input line by line.
+
+context.write(word, one):
+Outputs intermediate key-value pair in format:
+(word,1)
+
+Example:
+hello 1
+
+WCReducer:
+Reducer class that receives grouped words and counts total occurrences.
+
+sum += val.get():
+Adds counts of same word.
+
+context.write(key, new IntWritable(sum)):
+Writes final word count.
+
+Configuration:
+Stores Hadoop configuration settings.
+
+Job:
+Creates Hadoop MapReduce job.
+
+FileInputFormat:
+Reads input file.
+
+FileOutputFormat:
+Writes output file.
+
+------------------------------------------------------------
+COMMANDS
+------------------------------------------------------------
+
+Compile:
+javac -classpath $(hadoop classpath) -d . WordCount.java
+
+Create Jar:
+jar -cvf wordcount.jar *
+
+Run Program:
+hadoop jar wordcount.jar WordCount /input /output
+
+View Output:
+hdfs dfs -cat /output/part-r-00000
+
+------------------------------------------------------------
+RESULT
+------------------------------------------------------------
+
+Word count was successfully performed using Hadoop MapReduce.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+################################################
+
+short explaination
+
+This program counts frequency of words using Hadoop MapReduce.
+
+Mapper reads input line by line and generates intermediate key-value pairs in format (word,1).
+
+Example:
+
+hello 1
+world 1
+hello 1
+
+Hadoop performs shuffle and sort phase where same words are grouped together.
+
+Example:
+
+hello [1,1]
+world [1]
+
+Reducer adds counts of same words and generates final output.
+
+Example:
+
+hello 2
+world 1
+
+context.write(word, one);
+
+This line sends mapper output as key-value pair.
+
+sum += val.get();
+
+This line adds counts of same word in reducer.
+
+Mapper generates intermediate key-value pairs and reducer aggregates values having same key.
+

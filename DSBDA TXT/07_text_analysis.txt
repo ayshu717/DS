@@ -1,0 +1,864 @@
+# Step 1: Import Libraries
+import re
+import pandas as pd
+
+from nltk.stem import PorterStemmer
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Step 2: Create Sample Document
+text = """
+Data Analytics is one of the most important technologies in modern computer science.
+It is used in machine learning, artificial intelligence, business analysis,
+data visualization and prediction systems.
+"""
+
+# Step 3: Display Original Text
+print("Original Text:\n")
+print(text)
+
+# Step 4: Tokenization (Without NLTK punkt)
+tokens = re.findall(r'\b\w+\b', text.lower())
+
+print("\nTokens:\n")
+print(tokens)
+
+# Step 5: Manual Stopwords List
+stop_words = {
+    'is', 'one', 'of', 'the', 'most', 'in',
+    'it', 'and', 'on', 'a', 'an', 'to'
+}
+
+filtered_words = []
+
+for word in tokens:
+
+    if word not in stop_words:
+
+        filtered_words.append(word)
+
+print("\nAfter Stopword Removal:\n")
+print(filtered_words)
+
+# Step 6: Stemming
+stemmer = PorterStemmer()
+
+stemmed_words = []
+
+for word in filtered_words:
+
+    stemmed_words.append(stemmer.stem(word))
+
+print("\nStemmed Words:\n")
+print(stemmed_words)
+
+# Step 7: Join Words Again
+processed_text = " ".join(stemmed_words)
+
+print("\nProcessed Text:\n")
+print(processed_text)
+
+# Step 8: TF-IDF Vectorization
+vectorizer = TfidfVectorizer()
+
+tfidf = vectorizer.fit_transform([processed_text])
+
+# Step 9: Display Feature Names
+print("\nFeature Names:\n")
+print(vectorizer.get_feature_names_out())
+
+# Step 10: Display TF-IDF Matrix
+print("\nTF-IDF Matrix:\n")
+print(tfidf.toarray())
+
+# Step 11: Create TF-IDF DataFrame
+tfidf_df = pd.DataFrame(
+    tfidf.toarray(),
+    columns=vectorizer.get_feature_names_out()
+)
+
+print("\nTF-IDF DataFrame:\n")
+print(tfidf_df)
+
+# Step 12: Final Observation
+print("\nText preprocessing completed successfully.")
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------------
+
+
+#####################___Explaination___#########################
+
+
+
+DSBDA Practical 7 : Text Analytics
+
+Aim:
+To perform text preprocessing techniques on a sample document and calculate TF-IDF representation.
+
+Operations Performed:
+1. Tokenization
+2. POS Tagging
+3. Stopword Removal
+4. Stemming
+5. Lemmatization
+6. TF-IDF Calculation
+
+------------------------------------------------------------
+THEORY
+------------------------------------------------------------
+
+Text Analytics is the process of extracting meaningful information from text data.
+
+Used in:
+1. Chatbots
+2. Search Engines
+3. Sentiment Analysis
+4. Spam Detection
+5. NLP Applications
+
+------------------------------------------------------------
+WHAT IS NLP?
+------------------------------------------------------------
+
+NLP stands for:
+Natural Language Processing.
+
+It allows computers to understand human language.
+
+------------------------------------------------------------
+DOCUMENT PREPROCESSING
+------------------------------------------------------------
+
+Before analyzing text, preprocessing is required.
+
+Purpose:
+1. Clean text
+2. Remove unnecessary words
+3. Improve accuracy
+4. Reduce complexity
+
+------------------------------------------------------------
+PREPROCESSING STEPS
+------------------------------------------------------------
+
+1. Tokenization
+2. Stopword Removal
+3. POS Tagging
+4. Stemming
+5. Lemmatization
+
+------------------------------------------------------------
+WHAT IS TOKENIZATION?
+------------------------------------------------------------
+
+Breaking text into smaller units called tokens.
+
+Example:
+
+Sentence:
+Data Analytics is powerful
+
+Tokens:
+['data','analytics','is','powerful']
+
+------------------------------------------------------------
+WHAT ARE STOPWORDS?
+------------------------------------------------------------
+
+Common words with little meaning.
+
+Examples:
+1. is
+2. the
+3. of
+4. and
+
+These words are removed to improve analysis.
+
+------------------------------------------------------------
+WHAT IS STEMMING?
+------------------------------------------------------------
+
+Reducing word to root form.
+
+Examples:
+learning -> learn
+technologies -> technolog
+
+Stemming may produce incomplete words.
+
+------------------------------------------------------------
+WHAT IS LEMMATIZATION?
+------------------------------------------------------------
+
+Converts word into meaningful dictionary root word.
+
+Examples:
+running -> run
+better -> good
+
+More accurate than stemming.
+
+------------------------------------------------------------
+WHAT IS POS TAGGING?
+------------------------------------------------------------
+
+POS = Part of Speech
+
+Identifies grammatical role of words.
+
+Examples:
+1. Noun
+2. Verb
+3. Adjective
+
+------------------------------------------------------------
+WHAT IS TF-IDF?
+------------------------------------------------------------
+
+TF-IDF stands for:
+Term Frequency - Inverse Document Frequency.
+
+Used to measure importance of words.
+
+------------------------------------------------------------
+TF (TERM FREQUENCY)
+------------------------------------------------------------
+
+Measures frequency of word in document.
+
+Formula:
+TF = Number of times term appears / Total terms in document
+
+------------------------------------------------------------
+IDF (INVERSE DOCUMENT FREQUENCY)
+------------------------------------------------------------
+
+Measures importance of word across documents.
+
+Formula:
+IDF = log(Total Documents / Documents containing term)
+
+------------------------------------------------------------
+TF-IDF FORMULA
+------------------------------------------------------------
+
+TF-IDF = TF × IDF
+
+Higher TF-IDF:
+More important word
+
+Lower TF-IDF:
+Common word
+
+------------------------------------------------------------
+STEP 1 : IMPORT LIBRARIES
+------------------------------------------------------------
+
+import re
+
+Explanation:
+Imports Regular Expression library.
+
+Used for:
+1. Pattern matching
+2. Text cleaning
+3. Tokenization
+
+------------------------------------------------------------
+
+import pandas as pd
+
+Explanation:
+Imports Pandas library.
+
+Used for:
+1. DataFrames
+2. Table representation
+
+------------------------------------------------------------
+
+from nltk.stem import PorterStemmer
+
+Explanation:
+Imports PorterStemmer.
+
+Used for stemming words.
+
+------------------------------------------------------------
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+Explanation:
+Imports TF-IDF Vectorizer.
+
+Used for:
+1. Calculating TF-IDF values
+2. Text vectorization
+
+------------------------------------------------------------
+STEP 2 : CREATE SAMPLE DOCUMENT
+------------------------------------------------------------
+
+text = """
+Data Analytics is one of the most important technologies in modern computer science.
+It is used in machine learning, artificial intelligence, business analysis,
+data visualization and prediction systems.
+"""
+
+Explanation:
+Creates sample text document.
+
+This is input text for preprocessing.
+
+------------------------------------------------------------
+STEP 3 : DISPLAY ORIGINAL TEXT
+------------------------------------------------------------
+
+print("Original Text:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(text)
+
+Explanation:
+Displays original document before preprocessing.
+
+------------------------------------------------------------
+STEP 4 : TOKENIZATION
+------------------------------------------------------------
+
+tokens = re.findall(r'\b\w+\b', text.lower())
+
+Explanation:
+
+lower()
+Converts all text into lowercase.
+
+Example:
+Data -> data
+
+Purpose:
+Avoid duplicate words due to capitalization.
+
+------------------------------------------------------------
+
+re.findall()
+
+Extracts words using regular expression.
+
+Pattern:
+\b\w+\b
+
+Meaning:
+\b -> word boundary
+\w+ -> one or more characters
+
+Result:
+Creates list of tokens.
+
+------------------------------------------------------------
+
+print("\nTokens:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(tokens)
+
+Explanation:
+Displays tokenized words.
+
+------------------------------------------------------------
+STEP 5 : STOPWORD REMOVAL
+------------------------------------------------------------
+
+stop_words = {
+    'is', 'one', 'of', 'the', 'most', 'in',
+    'it', 'and', 'on', 'a', 'an', 'to'
+}
+
+Explanation:
+Creates stopword set.
+
+Contains common unnecessary words.
+
+------------------------------------------------------------
+
+filtered_words = []
+
+Explanation:
+Creates empty list for filtered words.
+
+------------------------------------------------------------
+
+for word in tokens:
+
+Explanation:
+Loops through every token.
+
+------------------------------------------------------------
+
+if word not in stop_words:
+
+Explanation:
+Checks whether word is NOT stopword.
+
+------------------------------------------------------------
+
+filtered_words.append(word)
+
+Explanation:
+Adds useful words into filtered list.
+
+------------------------------------------------------------
+
+print("\nAfter Stopword Removal:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(filtered_words)
+
+Explanation:
+Displays filtered words after stopword removal.
+
+------------------------------------------------------------
+STEP 6 : STEMMING
+------------------------------------------------------------
+
+stemmer = PorterStemmer()
+
+Explanation:
+Creates PorterStemmer object.
+
+------------------------------------------------------------
+
+stemmed_words = []
+
+Explanation:
+Creates empty list for stemmed words.
+
+------------------------------------------------------------
+
+for word in filtered_words:
+
+Explanation:
+Loops through filtered words.
+
+------------------------------------------------------------
+
+stemmed_words.append(stemmer.stem(word))
+
+Explanation:
+Applies stemming on each word.
+
+Examples:
+technologies -> technolog
+learning -> learn
+
+------------------------------------------------------------
+
+print("\nStemmed Words:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(stemmed_words)
+
+Explanation:
+Displays stemmed words.
+
+------------------------------------------------------------
+STEP 7 : JOIN WORDS AGAIN
+------------------------------------------------------------
+
+processed_text = " ".join(stemmed_words)
+
+Explanation:
+Joins stemmed words into single string.
+
+Purpose:
+TF-IDF requires text format.
+
+------------------------------------------------------------
+
+print("\nProcessed Text:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(processed_text)
+
+Explanation:
+Displays processed text.
+
+------------------------------------------------------------
+STEP 8 : TF-IDF VECTORIZATION
+------------------------------------------------------------
+
+vectorizer = TfidfVectorizer()
+
+Explanation:
+Creates TF-IDF vectorizer object.
+
+------------------------------------------------------------
+
+tfidf = vectorizer.fit_transform([processed_text])
+
+Explanation:
+
+fit():
+Learns vocabulary.
+
+transform():
+Converts text into TF-IDF matrix.
+
+Result:
+Numerical representation of document.
+
+------------------------------------------------------------
+STEP 9 : DISPLAY FEATURE NAMES
+------------------------------------------------------------
+
+print("\nFeature Names:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(vectorizer.get_feature_names_out())
+
+Explanation:
+Displays unique words/features.
+
+------------------------------------------------------------
+STEP 10 : DISPLAY TF-IDF MATRIX
+------------------------------------------------------------
+
+print("\nTF-IDF Matrix:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(tfidf.toarray())
+
+Explanation:
+Displays TF-IDF numerical matrix.
+
+Each value:
+Importance score of word.
+
+------------------------------------------------------------
+STEP 11 : CREATE TF-IDF DATAFRAME
+------------------------------------------------------------
+
+tfidf_df = pd.DataFrame(
+    tfidf.toarray(),
+    columns=vectorizer.get_feature_names_out()
+)
+
+Explanation:
+Creates DataFrame from TF-IDF matrix.
+
+Columns:
+Words/features
+
+Values:
+TF-IDF scores
+
+------------------------------------------------------------
+
+print("\nTF-IDF DataFrame:\n")
+
+Explanation:
+Prints heading.
+
+------------------------------------------------------------
+
+print(tfidf_df)
+
+Explanation:
+Displays TF-IDF table.
+
+------------------------------------------------------------
+STEP 12 : FINAL OBSERVATION
+------------------------------------------------------------
+
+print("\nText preprocessing completed successfully.")
+
+Explanation:
+Displays final conclusion message.
+
+------------------------------------------------------------
+IMPORTANT MISSING PARTS IN YOUR CODE
+------------------------------------------------------------
+
+1. POS Tagging Missing
+
+Practical statement requires POS Tagging but code does not implement it.
+
+Correct code would be:
+
+from nltk import pos_tag
+
+------------------------------------------------------------
+
+2. Lemmatization Missing
+
+Practical statement requires Lemmatization but code does not implement it.
+
+Correct code would be:
+
+from nltk.stem import WordNetLemmatizer
+
+------------------------------------------------------------
+IMPORTANT DEFINITIONS
+------------------------------------------------------------
+
+1. Tokenization
+Breaking text into tokens.
+
+------------------------------------------------------------
+
+2. Stopword Removal
+Removing unnecessary common words.
+
+------------------------------------------------------------
+
+3. Stemming
+Reducing words to root form.
+
+------------------------------------------------------------
+
+4. Lemmatization
+Converting words into meaningful root form.
+
+------------------------------------------------------------
+
+5. POS Tagging
+Identifying grammatical role of words.
+
+------------------------------------------------------------
+
+6. TF-IDF
+Technique used to measure word importance.
+
+------------------------------------------------------------
+IMPORTANT VIVA QUESTIONS
+------------------------------------------------------------
+
+Q1. What is Text Analytics?
+Answer:
+Process of extracting meaningful information from text data.
+
+------------------------------------------------------------
+
+Q2. What is NLP?
+Answer:
+Natural Language Processing.
+
+------------------------------------------------------------
+
+Q3. What is Tokenization?
+Answer:
+Breaking text into smaller tokens.
+
+------------------------------------------------------------
+
+Q4. What are Stopwords?
+Answer:
+Common unnecessary words like is, the, and.
+
+------------------------------------------------------------
+
+Q5. Why remove stopwords?
+Answer:
+To improve text analysis accuracy.
+
+------------------------------------------------------------
+
+Q6. What is Stemming?
+Answer:
+Reducing word into root form.
+
+------------------------------------------------------------
+
+Q7. Difference between Stemming and Lemmatization?
+
+Answer:
+
+Stemming:
+1. Faster
+2. May produce incomplete words
+
+Lemmatization:
+1. More accurate
+2. Produces meaningful dictionary words
+
+------------------------------------------------------------
+
+Q8. What is POS Tagging?
+Answer:
+Identifying grammatical role of words.
+
+------------------------------------------------------------
+
+Q9. What is TF-IDF?
+Answer:
+Technique to measure importance of words in document.
+
+------------------------------------------------------------
+
+Q10. What is TF?
+Answer:
+Frequency of word in document.
+
+------------------------------------------------------------
+
+Q11. What is IDF?
+Answer:
+Measures uniqueness of word across documents.
+
+------------------------------------------------------------
+
+Q12. Why use lowercase conversion?
+Answer:
+To avoid duplicate words due to capitalization.
+
+------------------------------------------------------------
+
+Q13. Why use Regular Expressions?
+Answer:
+For pattern matching and text extraction.
+
+------------------------------------------------------------
+
+Q14. What is Vectorization?
+Answer:
+Converting text into numerical representation.
+
+------------------------------------------------------------
+
+Q15. Why use TF-IDF?
+Answer:
+To identify important words in document.
+
+------------------------------------------------------------
+POSSIBLE CHANGES EXAMINER MAY ASK
+------------------------------------------------------------
+
+1. Add POS Tagging
+
+Code:
+from nltk import pos_tag
+
+------------------------------------------------------------
+
+2. Add Lemmatization
+
+Code:
+from nltk.stem import WordNetLemmatizer
+
+------------------------------------------------------------
+
+3. Display token count
+
+Code:
+print(len(tokens))
+
+------------------------------------------------------------
+
+4. Use CountVectorizer instead of TF-IDF
+
+Code:
+from sklearn.feature_extraction.text import CountVectorizer
+
+------------------------------------------------------------
+
+5. Add punctuation removal
+
+Code:
+re.sub(r'[^\w\s]', '', text)
+
+------------------------------------------------------------
+
+6. Convert TF-IDF matrix into DataFrame
+
+Already implemented in your code.
+
+------------------------------------------------------------
+
+7. Use multiple documents
+
+Code:
+documents = [doc1, doc2, doc3]
+
+------------------------------------------------------------
+
+8. Display top TF-IDF word
+
+Code:
+tfidf_df.idxmax(axis=1)
+
+------------------------------------------------------------
+
+9. Remove numbers
+
+Code:
+re.sub(r'\d+', '', text)
+
+------------------------------------------------------------
+
+10. Use another stemmer
+
+Code:
+from nltk.stem import SnowballStemmer
+
+------------------------------------------------------------
+WEAK POINTS IN YOUR CODE
+------------------------------------------------------------
+
+1. POS Tagging Missing
+
+Practical statement asks for POS Tagging but code does not implement it.
+
+------------------------------------------------------------
+
+2. Lemmatization Missing
+
+Practical statement asks for Lemmatization but code does not implement it.
+
+------------------------------------------------------------
+
+3. Only One Document Used
+
+TF-IDF works better with multiple documents.
+
+Using single document reduces usefulness of IDF.
+
+If examiner asks:
+Why is IDF less meaningful here?
+
+Correct Answer:
+“Because only one document is used.”
